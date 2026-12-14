@@ -81,6 +81,7 @@ textarea#code{background:#1E1E3A;border:2px solid var(--ink)}
 .promise{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:13px;margin:14px 0;box-shadow:3px 4px 0 var(--sh)}.promise>summary{font-weight:900;font-size:18px;cursor:pointer}
 .pgroup{border:2px solid var(--ink);border-radius:14px;margin:10px 0;overflow:hidden}.pgroup .ph{padding:7px 12px;color:#fff;font-weight:900}.pgroup .ph small{display:block;font-size:11px;letter-spacing:.12em;opacity:.9}.pgroup ol{margin:0;padding:8px 12px 8px 14px;list-style:none}.pgroup li{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #eceef6}.pgroup li:last-child{border:0}.pgroup li i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}.pgroup li span{font-size:14px;line-height:1.5}.pgroup li b{display:block;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.layer-preview{padding:0;text-align:left}.demo .demo-msg,.demo .status{text-align:left;line-height:1.55;margin:8px 0 0}.demo .status{min-height:0}.demo .sw{min-width:0;white-space:normal}.demo .switches{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style></head><body>
 <header><div class="wrap"><div class="topline"><span class="eyebrow">MODAM · MOBILE APP DEV LAB</span><button id="teacherToggle" type="button">강사용 보기</button></div><h1>나도 앱 개발자! 🚀</h1><p>스마트폰 하나로 기획부터 발표까지 · 90분 · 17단계</p><div class="hud"><span id="level">🌱 새싹 코더</span><span id="xp">0 XP</span><span id="badgeMini">🏅 0</span></div><div class="progress" role="progressbar" aria-label="완료 진도" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><div id="bar"></div></div><div class="between small"><span id="progressText">완료 0 / 17</span><span id="storageText">이 기기에 저장</span></div></div></header>
 <main><nav class="route" id="route" aria-label="학습 과정"></nav><select id="lessonSelect" aria-label="학습 단계 선택"></select><details class="panel" style="padding:12px 15px"><summary>전체 단계 · 내 배지 보기</summary><div class="steps" id="steps"></div><div class="badges" id="badges"></div></details>
@@ -584,7 +585,49 @@ d.append(make('p','좋은 개발자는 사람을 생각하며 만드는 사람�
 function updateProgress(){const n=state.done.length;$('bar').style.width=(n/17*100)+'%';$('progressText').textContent='완료 '+n+' / 17';document.querySelector('.progress').setAttribute('aria-valuenow',n);$('selfDone').textContent=state.mission[index]?'':state.done.includes(index)?'완료 표시 취소':'검사 없이 스스로 완료로 표시';$('selfDone').hidden=!!state.mission[index];$('steps').replaceChildren();L.forEach((l,i)=>{const b=make('button',(i+1)+(state.done.includes(i)?' ✓':''));b.className=(state.done.includes(i)?'done ':'')+(i===index?'current':'');b.title=l.title;b.onclick=()=>go(i);$('steps').append(b)});$('navCount').replaceChildren(document.createTextNode('STEP '+String(index+1).padStart(2,'0')+' / 17'),make('small',groups.find(g=>g[0]===L[index].group)[1]));$('prev').disabled=index===0;$('next').disabled=index===16;updateHud()}
 function checks(target,items,field){target.replaceChildren();const cap=make('p',state[field].length+' / '+items.length+' 완료','small');target.append(cap);let last='';items.forEach((it,i)=>{const grp=Array.isArray(it)?it[0]:'',txt=Array.isArray(it)?it[1]:it;if(grp&&grp!==last){target.append(make('p',grp,'tgroup'));last=grp}const lab=make('label',undefined,'check'),c=make('input');c.type='checkbox';c.checked=state[field].includes(i);c.onchange=()=>{state[field]=c.checked?[...new Set([...state[field],i])]:state[field].filter(x=>x!==i);cap.textContent=state[field].length+' / '+items.length+' 완료';persist()};lab.append(c,make('span',txt));target.append(lab)})}
 function techCards(){const grid=make('div',undefined,'three'),ns='http://www.w3.org/2000/svg';[['HTML','뼈대 · 벽과 기둥','#c45818'],['CSS','디자인 · 인테리어','#2458bd'],['JavaScript','기능 · 전기와 스위치','#08786e']].forEach(([name,role,col],i)=>{const c=make('div',undefined,'tech'),svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 80 80');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',i===0?'M10 35L40 10L70 35M18 30V70H62V30M33 70V47H47V70':i===1?'M10 35L40 10L70 35M18 30V70H62V30M28 42H36V52H28ZM44 42H52V52H44Z':'M42 7L18 43H37L31 73L64 32H44Z');p.setAttribute('stroke',col);p.setAttribute('stroke-width','4');p.setAttribute('stroke-linejoin','round');p.setAttribute('fill',i===2?'#d8f1eb':i===1?'#dce8ff':'none');svg.append(p);c.append(svg,make('b',name),make('span',role));grid.append(c)});return grid}
-function layerDemo(){const w=make('div',undefined,'demo');w.append(make('h3','🔬 앱 해부 실험'),make('p','스위치를 꺼서 기술을 하나씩 빼 보세요. 무엇이 사라지나요?','small'));const sw=make('div',undefined,'switches'),on={html:true,css:true,js:true},fr=make('iframe');fr.setAttribute('sandbox','allow-scripts');fr.className='previewframe demoframe';fr.title='완성 앱 해부 실험';const msg=make('p','','demo-msg');const demoStatus=make('p','','status');const draw=()=>{const code=(on.css?'<style>'+DEMO.css+'</style>':'')+(on.html?DEMO.html:'')+(on.js?'<script>'+DEMO.js+'<\/script>':'');if(!on.html){const old=activeRuns.get(fr);if(old){clearTimeout(old.timer);delete tokens[old.token];activeRuns.delete(fr)}previewNotice(fr,'HTML OFF — 화면의 뼈대가 없어요.');demoStatus.textContent='HTML을 다시 켜서 화면을 확인하세요.';}else runIn(fr,code,demoStatus,false);msg.textContent=!on.html?'HTML이 없으면 화면에 아무것도 없어요. 뼈대가 먼저!':!on.css&&!on.js?'디자인도 기능도 없는 "뼈대만 있는 앱"이에요.':!on.css?'CSS를 끄니 색과 모양이 사라졌죠? 버튼 기능은 그대로예요.':!on.js?'JS를 끄니 버튼을 눌러도 반응이 없어요. 모양은 그대로!':'세 기술이 모두 켜진 완성 앱! 버튼을 눌러 보세요.'};[['html','🧱 HTML'],['css','🎨 CSS'],['js','⚡ JS']].forEach(([k,n])=>{const b=make('button',n+' ON','sw on');b.setAttribute('aria-pressed','true');b.onclick=()=>{on[k]=!on[k];b.textContent=n+(on[k]?' ON':' OFF');b.classList.toggle('on',on[k]);b.setAttribute('aria-pressed',String(on[k]));draw()};sw.append(b)});w.append(sw,fr,msg,demoStatus);w.initDemo=draw;return w}
+function layerDemo(){
+  // This trusted, fixed teaching example runs directly in an isolated shadow tree.
+  // The separate sandboxed runner is still used for all student-written code.
+  const w=make('div',undefined,'demo');
+  w.append(make('h3','🔬 앱 해부 실험'),make('p','세 스위치를 자유롭게 켜고 끄고, 응원 뽑기 버튼을 눌러 차이를 확인하세요.','small'));
+  const sw=make('div',undefined,'switches'),on={html:true,css:true,js:true};
+  const frame=make('div',undefined,'previewframe demoframe layer-preview');
+  frame.setAttribute('role','region');frame.setAttribute('aria-label','완성 앱 해부 실험');
+  const root=frame.attachShadow({mode:'open'});
+  const base=make('style');base.textContent=':host{display:block;overflow:auto;height:clamp(220px,36vw,270px);background:white} .surface{box-sizing:border-box;min-height:100%;padding:8px;color:#111;background:white;font:16px/normal system-ui,sans-serif;text-align:left;overflow-wrap:anywhere} .surface button{cursor:pointer;max-width:100%;touch-action:manipulation}';
+  const styling=make('style');
+  const surface=make('div',undefined,'surface');root.append(base,styling,surface);
+  const msg=make('p','','demo-msg'),demoStatus=make('p','','status');
+  msg.setAttribute('aria-live','polite');demoStatus.setAttribute('aria-live','polite');
+  let result=null,button=null,last=-1;
+  const messages=['오늘도 멋져! ✨','천천히 해도 괜찮아 🐢','새로운 도전 응원해 🚀','넌 이미 개발자 💻'];
+  function goDemo(){
+    // Do not repeat the previous message, so every click is visibly effective.
+    let n=Math.floor(Math.random()*(messages.length-1));
+    if(last<0)n=Math.floor(Math.random()*messages.length);else if(n>=last)n++;
+    last=n;result.textContent=messages[n];
+  }
+  function draw(){
+    // HTML controls existence of elements; CSS only controls appearance;
+    // JS only connects the click behavior. Changing one never reloads the others.
+    if(on.html&&!button){
+      const h=make('h1','🎲 랜덤 응원');result=make('p','버튼을 눌러 보세요');result.id='r';result.setAttribute('aria-live','polite');
+      button=make('button','응원 뽑기');button.type='button';surface.append(h,result,button);last=-1;
+    }else if(!on.html&&button){surface.replaceChildren();button=null;result=null;last=-1;}
+    styling.textContent=on.css?DEMO.css.replace(/\bbody\s*\{/g,'.surface{'):'';
+    if(button)button.onclick=on.js?goDemo:null;
+    const h=on.html?'HTML ON · 제목과 버튼이 있어요.':'HTML OFF · 제목과 버튼이 사라졌어요.';
+    const c=on.css?'CSS ON · 분홍색 디자인이 적용돼요.':'CSS OFF · 기본 브라우저 모양이에요.';
+    const j=on.js?(on.html?'JS ON · 버튼을 누르면 응원 문구가 바뀌어요.':'JS ON · 기능은 준비됐지만 누를 버튼이 없어요.'):(on.html?'JS OFF · 버튼을 눌러도 문구가 바뀌지 않아요.':'JS OFF · 기능이 꺼져 있어요.');
+    msg.textContent=h+' '+c;
+    demoStatus.textContent=j;
+  }
+  [['html','🧱 HTML'],['css','🎨 CSS'],['js','⚡ JS']].forEach(([k,n])=>{
+    const b=make('button',n+' ON','sw on');b.type='button';b.dataset.layer=k;b.setAttribute('aria-pressed','true');
+    b.onclick=()=>{on[k]=!on[k];b.textContent=n+(on[k]?' ON':' OFF');b.classList.toggle('on',on[k]);b.setAttribute('aria-pressed',String(on[k]));draw();};sw.append(b);
+  });
+  w.append(sw,frame,msg,demoStatus);w.initDemo=draw;return w;
+}
 function ideaCard(){const w=make('div',undefined,'idea');w.append(make('h3','🧭 나의 앱 아이디어 카드'),make('p','기획자의 질문: 누구의 어떤 고민을, 어떻게 도와줄까요? (실명·학교명 등 개인정보는 쓰지 않아요)','small'));[['name','앱 이름','예: 오늘 뭐 먹지?'],['who','누구를 위한 앱인가요?','예: 메뉴 고민하는 친구들'],['what','어떤 기능이 있나요?','예: 버튼을 누르면 메뉴를 추천해 줘요']].forEach(([k,l,ph])=>{const lab=make('label',undefined,'field'),inp=make('input');inp.value=state.idea[k]||'';inp.placeholder=ph;inp.maxLength=40;inp.oninput=()=>{state.idea[k]=inp.value;persist()};lab.append(make('span',l),inp);w.append(lab)});return w}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function matchGame(){const w=make('div',undefined,'match');w.append(make('h3','🧩 역할 짝맞추기'));const opts=['골라 주세요','뼈대 (무엇이 있나)','디자인 (어떻게 보이나)','기능 (어떻게 움직이나)'];[['html','🧱 HTML'],['css','🎨 CSS'],['js','⚡ JavaScript']].forEach(([k,n])=>{const lab=make('label',undefined,'field'),s=make('select');opts.forEach((o,i)=>{const op=make('option',o);op.value=i?String(i):'';s.append(op)});s.value=state.match[k]||'';s.onchange=()=>{state.match[k]=s.value;persist()};lab.append(make('span',n),s);w.append(lab)});return w}
