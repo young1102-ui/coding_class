@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>모담쌤의 스마트폰 앱 개발자 교실</title>
+<style>
+:root{--navy:#13294a;--blue:#2458bd;--ink:#172b46;--muted:#53667e;--line:#dbe4ee;--bg:#eef3f8;--teal:#08786e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--navy);font-weight:700;padding:9px 14px;touch-action:manipulation}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #e5a52f;outline-offset:2px}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}
+header{background:var(--navy);color:white;padding:18px 18px 20px}header .wrap{max-width:1100px;margin:auto}header h1{font-size:clamp(25px,5.8vw,40px);line-height:1.24;margin:8px 0 4px}header p{margin:4px 0;color:#cfdef2}.eyebrow{font-weight:800;letter-spacing:.08em;font-size:12px;color:#7ce0ce}.topline,.between,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.topline button{background:#203e63;color:#fff;border-color:#47617f;font-size:13px;min-height:38px}
+.hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}.hud span{background:#203e63;border:1px solid #47617f;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}.hud #xp{color:#ffd76a}
+.progress{height:8px;background:#48617e;border-radius:6px;overflow:hidden;margin:12px 0 4px}.progress div{height:100%;background:#73e0c8;width:0;transition:width .3s}.small{font-size:13px;color:var(--muted)}header .small{color:#d7e4f5}
+main{max-width:1100px;margin:auto;padding:14px 14px 110px}.route{display:flex;gap:6px;overflow:auto;padding:2px 0 10px}.route button{white-space:nowrap;font-size:13px;padding:6px 12px;min-height:39px}.route button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{border:1px solid var(--line);background:#fff;border-radius:17px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #10264308}h2,h3,p{margin:0 0 10px}h2{font-size:clamp(23px,5vw,31px);line-height:1.3;letter-spacing:-.04em}h3{font-size:19px}h3 small{font-size:13px;color:#b07a00}
+.tag{display:inline-block;background:#e6edf9;color:#2458a1;font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.role{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#fff4e0,#fffaf2);border:1px solid #f1dcb5;border-radius:12px;padding:9px 12px;margin:2px 0 12px}.role .ic{font-size:30px;line-height:1}.role b{display:block;font-size:15px}.role span{font-size:13px;color:#6b5a3c}
+.analogy{background:#fff8e6;border:1px dashed #e5a52f;border-radius:12px;padding:11px 13px;margin:12px 0}.analogy p{margin:4px 0 0}
+.anatomy-wrap{margin:12px 0}.anatomy{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.anatomy div{border-radius:10px;padding:6px 9px;text-align:center;min-width:60px;max-width:100%}.anatomy code{display:block;font:700 14px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-all}.anatomy small{display:block;font-size:11px;margin-top:2px;font-weight:700}.a1{background:#ffe4d6;color:#8a3410}.a2{background:#dce8ff;color:#173f8f}.a3{background:#d9f3ec;color:#075c52}.a4{background:#efe3ff;color:#53289a}
+.task{border-left:4px solid var(--teal);background:#eef8f6;padding:12px;border-radius:0 9px 9px 0;margin:12px 0}.task strong{color:#07645d}
+.hint{background:#f6f8fc;border:1px solid var(--line);padding:11px 13px;border-radius:10px;margin-top:10px}.hint summary{cursor:pointer;font-weight:700}.hint p{margin:8px 0 0}
+.quizq{font-weight:700;font-size:17px}.quiz{display:grid;gap:8px}.quiz button{text-align:left;min-height:50px;font-weight:600}.quiz button.right{background:#dff5ec;border-color:#0b8a72;color:#075c52}.quiz button.wrong{background:#fdeaea;border-color:#d66;color:#a52721}
+.fb{margin:10px 0 0;font-size:14px}.fb:empty{display:none}.fb.good{color:#075c52;font-weight:700;background:#e8f6f1;padding:10px;border-radius:10px}.fb.bad{color:#a52721;font-weight:700;background:#fdf0ef;padding:10px;border-radius:10px}
+.lab{display:grid;gap:12px;grid-template-columns:1fr}.editor,.result{min-width:0}
+.keys{display:flex;gap:5px;overflow-x:auto;padding:6px 0;position:sticky;top:0;background:#fff;z-index:2;-webkit-overflow-scrolling:touch}.keys button{min-width:42px;min-height:42px;padding:4px 8px;font:700 17px ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef3fb;flex:none}
+.snips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.snips:empty{display:none}.snips button{min-height:36px;font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;padding:4px 9px;background:#fff7e8;border-color:#f0d8a8;color:#7a4b00}
+textarea#code{display:block;width:100%;height:230px;resize:vertical;background:#14243c;color:#e5f0ff;border:0;border-radius:10px;padding:13px;font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.toolbar button{font-size:12.5px;padding:8px 4px;min-height:43px;flex:1;white-space:nowrap}
+.runrow{display:grid;grid-template-columns:1fr auto;gap:8px}.run{font-size:17px}.live{font-size:13px;white-space:nowrap}.live.on{background:#e3f7f0;color:#075c52;border-color:#9ed9c5}
+.mini{min-height:36px;font-size:12px;padding:4px 9px}.mini.on{background:#ffe9d9;border-color:#e5532f;color:#8a3410}
+.previewframe{width:100%;height:300px;border:1px solid #b9c9dc;border-radius:12px;background:white;display:block}.previewframe.tall{height:540px}.previewframe.basic-preview[hidden]{display:none!important}.basic-preview{box-sizing:border-box}.basic-preview p{margin-top:8px}
+.status{min-height:25px;margin:7px 0;font-size:13px;overflow-wrap:anywhere;color:var(--muted)}.status.error{color:#a52721;font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.tech{border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 5px}.tech svg{width:60px;max-width:100%;height:60px;display:block;margin:auto}.tech b{display:block;font-size:14px}.tech span{font-size:12px;color:var(--muted)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatches button{border:2px solid #c5d1df;min-width:42px;padding:6px 10px;font-size:13px;color:#10243a}
+.templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.templates button{text-align:left;min-height:60px;background:#f3f7ff}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:3px}.tgroup{margin:14px 0 0;font-weight:800;font-size:14px;color:var(--navy)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #1026430b}.nav .wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.nav button{padding:8px 5px;font-size:14px}.nav .count{text-align:center;font-weight:800;align-self:center}.nav .count small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+#lessonSelect{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.steps button{padding:5px;min-height:42px;font-size:13px}.steps button.done{background:#dff5ec;color:#0b6758}.steps button.current{background:var(--navy);color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.badge{border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;background:#fff}.badge.off{opacity:.35;filter:grayscale(1)}
+.teacherbox{border:1px solid #d0def0;background:#f7faff;padding:12px;border-radius:10px;margin:12px 0;font-size:14px}.table{width:100%;border-collapse:collapse;font-size:14px}.table td,.table th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.notice{border:1px solid #ead6a7;background:#fff9ed;padding:12px;border-radius:10px;font-size:14px}details.panel>summary{font-weight:800;cursor:pointer}
+#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);max-width:90%;background:#14294a;color:white;padding:11px 16px;border-radius:10px;z-index:16;font-size:15px;font-weight:700;display:none;text-align:center}
+.hide,[hidden]{display:none!important}
+.demo{background:#eff4ff;border-radius:14px;padding:14px;text-align:center;margin:12px 0}.switches{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.sw{font-size:14px;padding:6px 4px;background:#e9ecf1;color:#7a8696}.sw.on{background:var(--navy);color:#fff;border-color:var(--navy)}.demoframe{height:240px}.demo-msg{margin:10px 0 0;font-weight:700;color:var(--navy)}
+.idea,.match{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.field{display:block;margin:9px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.field input,.field select{width:100%;border:1px solid #c8d4e3;border-radius:10px;padding:11px;font-size:16px;background:#fff;color:var(--ink)}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;background:#eef8f6;border-radius:12px;padding:12px;margin:10px 0;font-weight:700}.loop span{background:#fff;border-radius:999px;padding:5px 11px;font-size:14px}.loop i{font-style:normal;color:var(--teal);font-weight:900}
+.bug{border:2px dashed #e5532f;background:#fff6f2;border-radius:14px;padding:13px;margin-top:18px}.bugcode{display:block;width:100%;height:180px;background:#2a1810;color:#ffe6d6;border:0;border-radius:10px;padding:11px;font:16px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;margin:8px 0;resize:vertical}.bugframe{height:190px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-weight:500;font-size:13px;min-height:36px;padding:4px;margin-top:6px}
+ol.speech{margin:8px 0 0;padding-left:22px;font-weight:600}ol.speech li{margin:5px 0}.codemap{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:12px 0}.codemap summary{font-weight:800;cursor:pointer}.codemap p{margin:9px 0}.cm-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cm-legend span{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;border:0}.cm-lines{max-height:360px;overflow:auto;border-radius:10px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.cm-lines div{padding:0 8px;border-left:5px solid}.cm-html{background:#fff1e8;border-color:#c45818;color:#7a3410}.cm-css{background:#e8f0ff;border-color:#2458bd;color:#173f8f}.cm-js{background:#e3f6f0;border-color:#08786e;color:#075c52}.table td:first-child{white-space:nowrap;font-weight:700}#missionExtra:empty{display:none}
+.cert{border:3px double #c9a227;background:linear-gradient(160deg,#fffdf5,#fff6dc);border-radius:16px;padding:20px 16px;text-align:center;margin:14px 0}.cert .top{font-size:11px;letter-spacing:.15em;color:#9a7b12;font-weight:800}.cert h3{font-size:22px;margin:6px 0}.cert .who{font-size:26px;font-weight:900;color:var(--navy);margin:8px 0}.cert .app{font-size:15px}.cert .badges{justify-content:center}
+#modal{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}#modal .box{background:#fff;border-radius:16px;padding:18px;max-width:380px;width:100%}#modal .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}#fx span{position:absolute;top:-40px;animation:fall 1.7s ease-in forwards}@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+.codeword{font-family:ui-monospace,monospace;font-size:14px;background:#eaf0f9;padding:1px 4px;border-radius:3px}.teacher-mode .teacher-only{display:block}.teacher-only{display:none}footer{text-align:center;margin:20px 0;color:var(--muted);font-size:12px}
+@media(min-width:800px){main{padding:20px 24px 100px}.lab{grid-template-columns:1fr 1fr;gap:18px}.previewframe{height:380px}textarea#code{height:265px}.steps{grid-template-columns:repeat(17,1fr)}.templates{grid-template-columns:repeat(3,1fr)}.three{max-width:650px}.panel{padding:23px}.quiz{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:799px){header{padding:12px 14px 14px}header h1{font-size:25px;margin:4px 0 2px}header .wrap>p{font-size:14px}.route{display:none}.lab{grid-template-columns:minmax(0,1fr)}.table{table-layout:fixed;overflow-wrap:anywhere}.table td:first-child{white-space:normal}.nav .wrap{grid-template-columns:1fr 1.15fr 1fr}.toolbar button{white-space:normal;min-width:0}}
+
+/* ===== v6: Sticker Pop 스타일 · 모바일 개선 ===== */
+:root{--navy:#1B1B32;--ink:#1B1B32;--blue:#3B82F6;--muted:#5d6180;--line:#d9dcea;--bg:#F4F5FB;--teal:#0E9A70;--sh:#D3D6E4;--acc:#FFC83D;--accl:#FFF2CC;--accfg:#1B1B32}
+body{font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+code,textarea,.cm-lines,.bugcode,.anatomy code{word-break:normal}
+header{background:var(--ink)}.eyebrow{color:#FFC83D}.hud span{background:#2B2D4A;border-color:#4a4d70}.progress{background:#3a3d5c;height:10px}.progress div{background:#FFC83D}
+.topline button{background:#2B2D4A;border:2px solid #6a6d90;color:#fff}
+button{border:2px solid var(--ink);border-radius:12px;color:var(--ink)}button.primary{background:var(--blue);border-color:var(--ink);color:#fff}
+.panel{border:2px solid var(--ink);border-radius:18px;box-shadow:4px 5px 0 var(--sh)}
+h2{color:var(--ink);letter-spacing:-.05em}
+.tag{background:var(--acc);color:var(--accfg);border:2px solid var(--ink);border-radius:999px;padding:2px 11px}
+.role{background:var(--accl);border:2px solid var(--ink);border-radius:14px}.role .ic{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:25px}.role span{color:#4a4d6a}
+.analogy{background:#FFF8DC;border:2px dashed #E0A800}
+.task{border:2px solid var(--ink);border-radius:14px;background:#D6F5EA}.task strong{color:#0B6B50}
+.route button,.steps button,.toolbar button,.mini,.nav button{border-width:2px}
+.route button.active,.steps button.current{background:var(--acc);color:var(--accfg);border-color:var(--ink)}
+.steps button.done{background:#D6F5EA;color:#0B6B50}
+.keys{border-bottom:2px solid var(--line)}.keys button{background:#EEF0FA;border:1.5px solid #9FA3C4}
+.snips button{background:#FFF2CC;border:1.5px solid #E0A800;color:#6b4a00}
+textarea#code{background:#1E1E3A;border:2px solid var(--ink)}
+.previewframe{border:2px solid var(--ink)}.previewframe.appview{height:520px}
+.quiz button{border-width:2px}
+.nav{border-top:2px solid var(--ink)}
+.badge{border:2px solid var(--ink)}
+.sw.on{background:var(--ink)}
+#toast{background:var(--ink);border:2px solid #FFC83D}
+.live.on{border-color:var(--ink)}
+.mtop{background:#FFF2CC;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;margin:10px 0 12px;font-weight:700;line-height:1.5}.mtop b{display:inline-block;background:#FFC83D;border:2px solid var(--ink);border-radius:999px;padding:0 9px;margin-right:6px;font-size:13px}
+.jump{width:100%;margin:2px 0 8px;background:#fff;border-style:dashed}
+.quick{background:#EEF6FF;border:2px solid var(--ink);border-radius:14px;padding:13px;margin:6px 0 14px}.quick h3{margin:0 0 4px}.quick textarea{width:100%;min-height:150px;border:2px solid #9FA3C4;border-radius:10px;padding:10px;font-size:16px;line-height:1.6;resize:vertical;font-family:inherit}
+.promise{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:13px;margin:14px 0;box-shadow:3px 4px 0 var(--sh)}.promise>summary{font-weight:900;font-size:18px;cursor:pointer}
+.pgroup{border:2px solid var(--ink);border-radius:14px;margin:10px 0;overflow:hidden}.pgroup .ph{padding:7px 12px;color:#fff;font-weight:900}.pgroup .ph small{display:block;font-size:11px;letter-spacing:.12em;opacity:.9}.pgroup ol{margin:0;padding:8px 12px 8px 14px;list-style:none}.pgroup li{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #eceef6}.pgroup li:last-child{border:0}.pgroup li i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}.pgroup li span{font-size:14px;line-height:1.5}.pgroup li b{display:block;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="topline"><span class="eyebrow">MODAM · MOBILE APP DEV LAB</span><button id="teacherToggle" type="button">강사용 보기</button></div><h1>나도 앱 개발자! 🚀</h1><p>스마트폰 하나로 기획부터 발표까지 · 90분 · 17단계</p><div class="hud"><span id="level">🌱 새싹 코더</span><span id="xp">0 XP</span><span id="badgeMini">🏅 0</span></div><div class="progress" role="progressbar" aria-label="완료 진도" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><div id="bar"></div></div><div class="between small"><span id="progressText">완료 0 / 17</span><span id="storageText">이 기기에 저장</span></div></div></header>
+<main><nav class="route" id="route" aria-label="학습 과정"></nav><select id="lessonSelect" aria-label="학습 단계 선택"></select><details class="panel" style="padding:12px 15px"><summary>전체 단계 · 내 배지 보기</summary><div class="steps" id="steps"></div><div class="badges" id="badges"></div></details>
+<section class="panel" id="lesson"><div class="between"><span class="tag" id="label"></span><span class="small" id="time"></span></div><div class="role" id="role"></div><h2 id="title"></h2><p id="learn"></p><div class="analogy" id="analogyBox"><b>🔑 쉽게 말하면</b><p id="analogy"></p></div><div class="anatomy-wrap" id="anatomyBox"><b>🔬 코드 해부</b><div class="anatomy" id="anatomy"></div></div><div class="task"><strong>오늘의 실습</strong><p id="task" style="margin:5px 0 0"></p></div><div id="special"></div><div id="teacherNote" class="teacher-only teacherbox"></div></section>
+
+<section class="panel" id="workspace"><div class="between"><h3>💻 코딩 실험실</h3><span class="small">쓰기 → 실행 → 확인 → 고치기</span></div><div class="mtop" id="missionTop"></div><div id="quickBox"></div><div class="lab"><div class="editor"><label for="code"><b>① 코드 편집기</b></label><p class="small" style="margin:0">기호 버튼을 누르면 키보드를 바꾸지 않아도 코딩 기호가 들어가요.</p><button type="button" class="jump" id="jumpBtn">🎯 고칠 곳으로 이동</button><div class="keys" id="keys" aria-label="코딩 기호 입력"></div><div class="snips" id="snips"></div><textarea id="code" aria-label="HTML 코드 편집기" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off"></textarea><div class="toolbar"><button id="example">예제 불러오기</button><button id="previousCode">이전 코드</button><button id="undoBtn">↶ 되돌림</button><button id="clear">비우기</button></div><div id="colorTools"></div><div class="runrow"><button id="run" class="primary run">▶ 실행하기</button><button id="liveToggle" class="live">자동 실행 ON</button></div><div class="status" id="status" role="status" aria-live="polite">코드를 수정하고 실행해 보세요.</div></div><div class="result"><div class="between"><b>② 실행 결과</b><div><button id="xray" class="mini">🔍 구조 보기</button> <button id="expand" class="mini">확대</button></div></div><p class="small" id="xrayHint">구조 보기를 켜면 화면 속 태그 이름이 드러나요.</p><iframe class="previewframe" id="preview" title="학생 코드 실행 결과" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div><div class="toolbar"><button id="copy">코드 복사</button><button id="save">내 코드 저장 (.html)</button><button id="projectGo">완성 프로젝트로 이동</button></div></section>
+<section class="panel" id="missionPanel"><h3>🎯 도전 미션 <small>+20 XP</small></h3><p id="mission"></p><details class="hint"><summary>막혔나요? 힌트 보기</summary><p id="hint"></p></details><div id="missionExtra"></div><button class="primary" id="checkMission" style="width:100%;margin-top:13px">✅ 미션 확인하기</button><p id="missionFb" class="fb" role="status"></p><button id="selfDone" class="linkbtn">스스로 완료로 표시</button><div id="certBox"></div><div id="bugBox"></div></section>
+<section class="panel" id="quizPanel"><div class="between"><h3>🧠 개념 체크</h3><span class="small">첫 시도에 맞히면 +10 XP</span></div><p id="quizQ" class="quizq"></p><div id="quizOpts" class="quiz"></div><p id="quizFb" class="fb" role="status"></p></section><details class="panel" id="help"><summary>오류 해결 · 스마트폰 사용 팁</summary><div style="margin-top:12px"><p><b>코드 입력이 어려워요.</b> 편집기 위의 기호 버튼과 노란 코드 조각 버튼을 쓰세요. 예제를 불러와 필요한 글자만 바꿔도 돼요.</p><p><b>빨간 오류 메시지가 떠요.</b> 당황하지 마세요! 오류 메시지는 컴퓨터가 보내는 힌트예요. 메시지 뒤에 붙은 쉬운 설명을 읽고 따옴표·괄호·쉼표·id 철자를 확인하세요.</p><p><b>화면이 어떻게 구성됐는지 궁금해요.</b> 실행 결과의 🔍 구조 보기를 켜면 어떤 태그가 어디 있는지 보여요.</p><p><b>실행 결과가 비어 있어요.</b> HTML 파일을 다운로드한 후 Chrome, 삼성 인터넷 또는 Safari에서 직접 열어 보세요. 채팅이나 메신저의 파일 미리보기에서는 실행이 제한될 수 있어요.</p><p><b>화면이 작거나 느려요.</b> 확대를 누르거나 가로 화면으로 돌려 보세요. 어려우면 친구와 2인 1조로 진행하세요.</p><p><b>코드를 잃어버렸어요.</b> 같은 기기·브라우저에서는 자동 저장돼요. ↶ 되돌리기로 버튼 조작 전 코드로 돌아갈 수 있어요. 중요한 코드는 복사 또는 파일 저장을 권장해요.</p><p class="notice">실명, 연락처, 학교명 등 개인정보를 입력하지 마세요. 별명은 가상 별명을 써요. 이 실습은 외부 연결 없이 직접 만든 간단한 코드만 사용합니다. 인터넷에서 가져온 모르는 코드는 붙여넣지 마세요.</p></div></details>
+<section class="teacher-only panel"><h3>강사용 수업 운영</h3><p>90분 운영표 · 학생의 휴대폰 실습 기준</p><table class="table"><thead><tr><th>시간</th><th>단계</th><th>내용</th></tr></thead><tbody id="schedule"></tbody></table><h3 style="margin-top:18px">수업 전 준비</h3><div id="prep"></div><details class="hint" style="margin-top:14px"><summary>개념 체크 · 버그 헌터 정답 모음</summary><div id="answers"></div></details><p class="notice" style="margin-top:12px">운영 팁: 개념 체크는 30초 안에 반 전체가 함께 풀고 손을 들게 하면 집중도가 올라가요. 버그 헌터는 보너스이므로 빠른 학생용으로 활용하세요. 시간 부족 시 14단계 완성 예제 → 15단계 변신 → 16단계 테스트 순서로 진행하세요. 학생 접속은 학교에서 허용한 정적 웹 주소 또는 QR로 안내하고, 아이폰·갤럭시 실제 기기를 사전 점검하세요.</p><button id="resetAll">전체 학습 기록 초기화</button></section><footer>모담쌤의 코딩 교실 · 외부 라이브러리 및 광고 없음 · 학생 정보 입력 불필요</footer></main>
+<div class="nav"><div class="wrap"><button id="prev">← 이전</button><div class="count" id="navCount"></div><button id="next" class="primary">다음 →</button></div></div><div id="toast" role="status"></div><div id="fx" aria-hidden="true"></div><div id="modal" hidden><div class="box" role="dialog" aria-modal="true"><p id="modalMsg"></p><div class="actions"><button id="modalNo">취소</button><button id="modalYes" class="primary">확인</button></div></div></div>
+<script>
+/* ===== 기본 코드 ===== */
+const C2='<h1>안녕하세요!</h1>\n<p>나의 첫 앱입니다.</p>';
+const C4=`<h1>🎮 나의 첫 앱</h1>
+<p>스마트폰으로 만든 앱입니다.</p>
+<p>오늘부터 나도 개발자!</p>`;
+const C5=C4+'\n<button>시작하기</button>';
+const C6=C5+'\n<input placeholder="별명을 입력하세요">';
+const C7=C6.replace('<h1>','<h1 style="color:blue;">');
+const C8=`<style>
+body {
+  background: lightblue;
+  text-align: center;
+}
+</style>
+`+C7;
+const C9=`<style>
+body {
+  background: lightblue;
+  text-align: center;
+}
+button {
+  background: blue;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 20px;
+  font-size: 20px;
+}
+</style>
+`+C7;
+const C10=C9.replace('<button>','<button onclick="alert(\'안녕하세요!\')">');
+const C11=`<h1>미션 앱</h1>
+<p id="result">버튼을 눌러보세요!</p>
+<button onclick="change()">미션 확인</button>
+<script>
+function change() {
+  document.getElementById("result")
+    .textContent = "🎉 미션 성공!";
+}
+<\/script>`;
+const C12=`<h1>환영 앱</h1>
+<input id="name" placeholder="별명 입력">
+<button onclick="hello()">확인</button>
+<p id="result"></p>
+<script>
+function hello() {
+  var name = document.getElementById("name").value;
+  document.getElementById("result")
+    .textContent = name + "님, 환영합니다!";
+}
+<\/script>`;
+const C13=`<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background: lavender;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 15px;
+}
+main {
+  background: white;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 20px;
+}
+h1 { color: darkblue; }
+button {
+  background: royalblue;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 15px;
+  padding: 15px;
+  width: 100%;
+  margin-top: 10px;
+}
+#result {
+  background: lavender;
+  padding: 25px;
+  border-radius: 15px;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎲 오늘의 랜덤 미션</h1>
+  <p>버튼을 눌러 미션을 확인하세요!</p>
+  <p id="result">어떤 미션이 나올까요?</p>
+  <button onclick="pick()">미션 뽑기</button>
+  <p id="count">뽑기 횟수: 0회</p>
+  <button onclick="reset()">다시 시작</button>
+</main>
+<script>
+var missions = [
+  "좋아하는 음악 추천하기 🎵",
+  "캐릭터 그리기 🎨",
+  "재미있는 퀴즈 만들기 🧩",
+  "친구에게 좋은 말 한마디 💌",
+  "오늘의 좋은 일 기록하기 ⭐"
+];
+var count = 0;
+function pick() {
+  var n = Math.floor(Math.random() * missions.length);
+  document.getElementById("result").textContent = missions[n];
+  count++;
+  document.getElementById("count").textContent = "뽑기 횟수: " + count + "회";
+}
+function reset() {
+  count = 0;
+  document.getElementById("result").textContent = "어떤 미션이 나올까요?";
+  document.getElementById("count").textContent = "뽑기 횟수: 0회";
+}
+<\/script>
+</body>
+</html>`;
+const DEFAULT_MISSIONS=["좋아하는 음악 추천하기 🎵","캐릭터 그리기 🎨","재미있는 퀴즈 만들기 🧩","친구에게 좋은 말 한마디 💌","오늘의 좋은 일 기록하기 ⭐"];
+
+/* ===== 미션 검사 도우미 ===== */
+const P=c=>new DOMParser().parseFromString(c,'text/html');
+const T=(d,s)=>{const e=d.querySelector(s);return e?e.textContent.trim():null};
+const ST=d=>[...d.querySelectorAll('script')].map(s=>s.textContent).join('\n');
+const CSSOF=d=>[...d.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+const ok=m=>({ok:true,msg:m}),no=m=>({ok:false,msg:m});
+let EMOJI;try{EMOJI=new RegExp('\\p{Extended_Pictographic}','u')}catch(e){EMOJI=/[\u2600-\u27BF\uD83C-\uDBFF]/}
+function arrRaw(c){const m=c.match(/missions\s*=\s*\[([\s\S]*?)\]/);return m?m[1]:null}
+function items(c){const r=arrRaw(c);if(r===null)return null;return (r.match(/"[^"\n]*"|'[^'\n]*'/g)||[]).map(s=>s.slice(1,-1).trim()).filter(Boolean)}
+function missingComma(c){const r=arrRaw(c);if(r===null)return false;const q=String.raw`(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')`;return !new RegExp('^\\s*(?:'+q+'(?:\\s*,\\s*'+q+')*\\s*,?)?\\s*$').test(r)}
+function idCheck(d){const s=ST(d),ids=[];s.replace(/getElementById\(\s*["']([^"']+)["']\s*\)/g,(m,id)=>{ids.push(id);return m});const miss=ids.filter(id=>!d.getElementById(id));return miss.length?miss[0]:null}
+
+/* ===== 17단계 수업 ===== */
+const L=[
+{title:'여러분이 앱 개발자라면?',minutes:5,group:'START',
+learn:'우리가 매일 쓰는 앱도 누군가의 "이런 게 있으면 좋겠다!"라는 아이디어에서 시작했어요. 그리고 모든 웹앱은 HTML, CSS, JavaScript 세 가지 기술로 만들어져요.',
+analogy:'앱은 집이에요. 🧱 HTML은 벽과 기둥(뼈대), 🎨 CSS는 페인트와 인테리어(디자인), ⚡ JavaScript는 전기와 스위치(기능)예요.',
+task:'아래 해부 실험에서 기술 스위치를 하나씩 꺼 보세요. 무엇이 사라지는지 관찰한 뒤, 나의 앱 아이디어 카드를 채우세요.',
+mission:'아이디어 카드에 앱 이름과 기능을 적은 뒤 미션 확인을 누르세요.',
+hint:'거창하지 않아도 돼요! 메뉴 추천, 응원 한마디, 게임 고르기처럼 버튼 하나로 되는 앱이면 충분해요.',
+code:null,
+quiz:{q:'버튼을 눌렀을 때 결과가 바뀌는 "기능"을 맡는 기술은?',o:['HTML','CSS','JavaScript'],a:2,e:'JavaScript는 집의 전기·스위치처럼 앱을 "움직이게" 만들어요.'},
+check:()=>state.idea.name&&state.idea.name.trim()&&state.idea.what&&state.idea.what.trim()?ok('아이디어 카드 완성! 기획자의 첫 임무 성공 🧭'):no('아이디어 카드의 "앱 이름"과 "어떤 기능"을 채워 주세요.'),
+teacher:'"하루에 가장 많이 쓰는 앱은?" 질문으로 시작. 해부 실험에서 CSS·JS를 끄며 세 기술 역할을 눈으로 확인시키기.'},
+
+{title:'스마트폰을 개발 도구로',minutes:7,group:'START',
+learn:'지금 이 페이지가 바로 개발 도구예요. 위쪽은 코드를 쓰는 편집기, 아래쪽은 결과를 보여 주는 미니 브라우저예요. 개발자는 하루에도 수백 번 "쓰고 → 실행하고 → 확인하고 → 고치는" 과정을 반복해요. 이것을 개발 루프라고 불러요.',
+analogy:'요리하면서 간을 보는 것과 같아요. 소금을 조금 넣고(코드 수정) 맛을 보고(실행) 다시 조절하죠.',
+anatomy:[['코드 편집기','① 쓰기','a1'],['▶ 실행하기','② 실행','a2'],['실행 결과','③ 확인','a3']],
+task:'편집기 위의 기호 버튼을 눌러 보고, 인사말을 바꾼 뒤 실행해 보세요. 자동 실행이 켜져 있으면 쓰는 즉시 결과가 바뀌어요.',
+mission:'"안녕하세요!"를 다른 인사말로 바꿔 실행하세요.',
+hint:'<h1>과 </h1> 사이의 글자만 바꾸면 돼요. 태그는 그대로 두세요.',
+code:C2,snips:['<h1>|</h1>'],
+quiz:{q:'코드를 고친 뒤 결과창에 바뀐 모습이 나오게 하려면?',o:['휴대폰을 껐다 켠다','▶ 실행하기를 누른다','코드를 복사한다'],a:1,e:'쓰기 → 실행 → 확인 → 고치기, 이 반복이 개발 루프예요.'},
+check:(c,d)=>{const h=T(d,'h1');if(h===null)return no('<h1> 태그가 사라졌어요. 예제를 다시 불러와 보세요.');if(!h)return no('h1 안에 인사말을 적어 주세요.');if(h.includes('안녕하세요'))return no('아직 "안녕하세요"가 그대로예요. 나만의 인사말로 바꿔 보세요!');return ok('"'+h+'" 좋아요! 개발 루프 한 바퀴 성공 🔁')},
+teacher:'학생 접속 확인. 아이폰은 Safari, 갤럭시는 Chrome/삼성 인터넷. 기호 버튼 사용법 시연. 기기 문제는 2인 1조.'},
+
+{title:'내 첫 번째 코딩',minutes:4,group:'HTML',
+learn:'브라우저(Safari, Chrome)는 받은 코드를 읽어서 화면에 그려 주는 번역가예요. 태그 없이 글자만 써도 화면에 나와요. 하지만 태그를 붙이면 "이건 제목이야, 이건 문단이야"라고 의미를 알려 줄 수 있어요.',
+analogy:'브라우저는 악보를 보고 음악을 연주하는 연주자예요. 우리는 악보(코드)를 쓰는 작곡가!',
+anatomy:[['나는 그냥 글자예요','태그 없는 글자','a3'],['<h1>…</h1>','태그를 붙인 제목','a1']],
+task:'편집창의 두 줄을 비교해 보세요. 첫 줄은 태그 없는 그냥 글자, 둘째 줄은 h1 태그를 붙인 제목이에요. 실행하면 어떻게 다르게 보이나요?',
+mission:'두 줄의 글자를 내가 좋아하는 문장으로 바꿔 실행하세요. 태그(<h1>, </h1>)는 그대로 두세요!',
+hint:'< > 사이의 태그는 건드리지 말고, 그 바깥과 사이의 글자만 바꿔요. 막히면 예제 불러오기!',
+code:`나는 태그 없는 그냥 글자예요.
+<h1>나는 태그를 단 제목!</h1>`,snips:['<h1>|</h1>'],
+quiz:{q:'브라우저(Safari, Chrome)가 하는 일은?',o:['코드를 읽어 화면에 그려 준다','앱스토어에 앱을 올려 준다','코드를 대신 써 준다'],a:0,e:'브라우저는 HTML·CSS·JS를 읽고 우리가 보는 화면으로 바꿔 주는 번역가예요.'},
+check:(c,d)=>{const h=T(d,'h1');if(h===null)return no('<h1> 태그가 사라졌어요. 예제를 다시 불러와 보세요.');const plain=d.body.textContent.replace(h,'').trim();if(h.includes('나는 태그를 단 제목')||plain.includes('나는 태그 없는 그냥 글자예요'))return no('두 줄의 글자를 모두 나만의 문장으로 바꿔 보세요.');if(!h||plain.length<2)return no('두 줄 모두 글자를 넣어 주세요.');return ok('첫 코드 완성! 태그를 붙인 줄이 더 크고 굵게 보이죠? 이제 여러분은 코드를 쓴 사람이에요 ✍️')},
+teacher:'직접 입력을 우선하고 성공 경험을 확인. "방금 여러분이 브라우저에게 명령을 내린 것"이라고 의미 부여.'},
+
+{title:'제목 만들기',minutes:4,group:'HTML',
+learn:'태그는 내용에 붙이는 이름표예요. 여는 태그와 닫는 태그 사이에 내용을 넣어요. h1~h6은 제목(heading)이고, 숫자가 작을수록 더 중요한 큰 제목이에요.',
+analogy:'태그는 샌드위치의 빵이에요. 위 빵(여는 태그)과 아래 빵(닫는 태그) 사이에 속재료(내용)가 들어가요. 아래 빵에는 꼭 슬래시(/)가 붙어요!',
+anatomy:[['<h1>','여는 태그','a1'],['나의 첫 앱','내용','a3'],['</h1>','닫는 태그 (/ 필수)','a2']],
+task:'h1, h2, h3 세 제목의 크기를 비교해 보세요. 🔍 구조 보기를 켜면 어떤 줄이 어떤 태그인지 보여요. 노란 버튼으로 제목을 직접 추가해 봐도 좋아요.',
+mission:'h1의 여는 태그·닫는 태그 숫자를 둘 다 6으로 바꿔서 크기를 비교하세요.',
+hint:'<h1>은 <h6>으로, </h1>은 </h6>으로! 둘 중 하나만 바꾸면 짝이 안 맞아요.',
+code:`<h1>나의 첫 앱</h1>
+<h2>나는 앱 개발자</h2>
+<h3>코딩 시작!</h3>`,snips:['<h1>|</h1>','<h2>|</h2>','<h6>|</h6>'],
+quiz:{q:'닫는 태그를 올바르게 쓴 것은?',o:['<h1>','</h1>','<h1/>'],a:1,e:'닫는 태그는 태그 이름 앞에 슬래시(/)를 붙여요. 여는 태그와 한 쌍!'},
+check:(c,d)=>d.querySelector('h6')&&/<\/h6>/i.test(c)?ok('h6는 가장 작은 제목! 숫자가 커질수록 덜 중요한 제목이 돼요.'):no('<h1>과 </h1>의 숫자 1을 둘 다 6으로 바꿔 보세요.'),
+bug:{desc:'제목 뒤에 이상한 글자가 화면에 보여요. 태그가 고장 났어요!',code:`<h1>나의 첫 앱/h1>
+<h2>나는 앱 개발자</h2>`,hint:'첫 줄의 닫는 태그를 보세요. 닫는 태그는 어떤 기호로 시작하나요?',answer:'/h1> → </h1> (< 빠짐)',
+check:(c,d)=>!d.body.textContent.includes('/h1>')&&/<\/h1>/i.test(c)?ok('닫는 태그 수리 완료!'):no('아직 화면에 "/h1>"이 보여요. 닫는 태그 앞에 빠진 기호를 넣어 보세요.')},
+teacher:'구조 보기(X-ray)를 켜서 h1, h2, h3 이름표를 직접 보여 주기. 태그 = 이름표 비유 강조.'},
+
+{title:'설명과 이모지 넣기',minutes:4,group:'HTML',
+learn:'p는 문단(paragraph)을 만드는 태그예요. h1이 책 제목이라면 p는 본문이에요. 이모지는 글자처럼 취급돼서 그냥 넣으면 돼요.',
+analogy:'유튜브 영상 페이지를 떠올려 보세요. 영상 제목은 h1, 아래 설명란은 p예요.',
+anatomy:[['<h1>','제목','a1'],['<p>','문단 (본문)','a3']],
+task:'예제를 불러와 실행한 뒤, 구조 보기를 켜서 h1과 p가 어디 있는지 찾아보세요.',
+mission:'🎮를 좋아하는 이모지로 바꾸고, 문단(p)을 하나 더 추가하세요. 가상 캐릭터 소개여도 좋아요!',
+hint:'노란 <p></p> 버튼을 누르면 문단이 바로 들어가요. 이모지는 스마트폰 이모지 키보드로!',
+code:C4,snips:['<p>|</p>','⭐','🚀','🐱'],
+quiz:{q:'p 태그의 p는 무엇의 약자일까요?',o:['picture (그림)','paragraph (문단)','phone (전화)'],a:1,e:'p는 paragraph(문단)! h는 heading(제목)이에요.'},
+check:(c,d)=>{const n=d.querySelectorAll('p').length,h=T(d,'h1')||'';if(n<3)return no('문단(p)을 하나 더 추가해 보세요. 지금 '+n+'개예요.');if(!EMOJI.test(h.split('🎮').join('')))return no('제목의 🎮를 내가 좋아하는 이모지로 바꿔 보세요.');return ok('문단 '+n+'개 + 나만의 이모지 제목 완성!')},
+teacher:'제목과 문단의 역할을 구분. 구조 보기로 p가 몇 개인지 세어 보게 하기.'},
+
+{title:'버튼 만들기',minutes:4,group:'HTML',
+learn:'button은 누를 수 있는 버튼을 만들어요. 그런데 지금은 눌러도 아무 일도 안 일어나요! HTML은 "모양"만 만들고, "누르면 무슨 일이 생길지"는 JavaScript가 정하기 때문이에요.',
+analogy:'벽에 전등 스위치를 붙였지만 아직 전선을 연결하지 않은 상태예요. 전선 연결은 10단계에서!',
+anatomy:[['<button>','여는 태그','a1'],['시작하기','버튼 글자','a3'],['</button>','닫는 태그','a2']],
+task:'예제를 불러오거나 이전 코드를 불러온 후 맨 아래에 <button>시작하기</button>을 추가하세요.',
+mission:'버튼 이름을 "게임 시작" 또는 나만의 이름으로 바꾸세요.',
+hint:'버튼을 눌러도 아무 변화가 없는 것은 정상이에요. 아직 기능이 없거든요!',
+code:C5,snips:['<button>|</button>'],
+quiz:{q:'(예측) 방금 만든 버튼을 누르면 어떻게 될까요?',o:['알림창이 뜬다','화면 색이 바뀐다','아무 일도 일어나지 않는다'],a:2,e:'HTML은 모양만 만들어요. 기능은 JavaScript의 일!'},
+check:(c,d)=>{const b=d.querySelector('button');if(!b)return no('<button> 태그가 없어요. 노란 버튼 조각을 눌러 추가해 보세요.');const t=b.textContent.trim();if(!t||t==='시작하기')return no('버튼 이름을 나만의 이름으로 바꿔 보세요.');return ok('['+t+'] 버튼 완성! 눌러도 반응이 없는 건 정상이에요.')},
+teacher:'"왜 안 눌려요?" 질문을 일부러 유도 → HTML(모양)과 JS(기능)의 차이로 연결.'},
+
+{title:'입력창 만들기',minutes:4,group:'HTML',
+learn:'input은 사용자가 글자를 넣는 칸이에요. 닫는 태그가 없는 "혼자 쓰는 태그"예요. placeholder는 태그에 붙이는 추가 정보인 속성이에요. 속성은 항상 이름="값" 모양으로 써요.',
+analogy:'속성은 물건에 붙이는 견출지예요. 같은 input이라도 견출지(placeholder)에 따라 다른 안내를 보여 줘요.',
+anatomy:[['<input','태그 이름','a1'],['placeholder','속성 이름','a4'],['="별명을 입력하세요"','속성 값','a3'],['>','끝 (닫는 태그 없음)','a2']],
+task:'예제를 불러오거나 이전 코드 끝에 input 한 줄을 추가하세요.',
+mission:'안내 문구를 바꾸고, 결과창의 입력칸에 가상의 별명을 입력해 보세요.',
+hint:'실명, 전화번호, 학교명 같은 개인정보는 입력하지 않아요. 진짜 개발자도 개인정보를 조심해서 다뤄요!',
+code:C6,snips:['<input placeholder="|">'],
+quiz:{q:'태그에 추가 정보를 주는 "속성"의 올바른 형태는?',o:['placeholder="안내 문구"','placeholder:안내 문구','"placeholder"=안내 문구'],a:0,e:'속성은 이름="값" 형태예요. 값은 큰따옴표로 감싸요.'},
+check:(c,d)=>{const i=d.querySelector('input');if(!i)return no('<input> 태그가 없어요.');const p=i.getAttribute('placeholder');if(!p)return no('placeholder="..." 속성을 넣어 보세요.');if(p==='별명을 입력하세요')return no('안내 문구를 나만의 문장으로 바꿔 보세요.');return ok('안내 문구 "'+p+'" 적용! HTML 뼈대 세우기 끝 🧱')},
+teacher:'개인정보 대신 가상 별명 사용 강조. HTML 파트 마무리: 지금까지 만든 것은 "모양뿐인 앱".'},
+
+{title:'글자 색상 바꾸기',minutes:5,group:'CSS',
+learn:'이제 디자이너 모자를 써요! CSS는 "어떻게 보일지"를 정하는 언어예요. 속성: 값; 모양으로 써요. 태그 안에 style 속성을 넣으면 그 태그 하나만 꾸밀 수 있어요.',
+analogy:'HTML이 마네킹이라면 CSS는 옷이에요. 마네킹은 그대로인데 옷만 갈아입혀 분위기를 바꾸죠.',
+anatomy:[['color','CSS 속성 (무엇을?)','a4'],[':','연결','a2'],['blue','값 (어떻게?)','a3'],[';','마침표','a1']],
+task:'h1 시작 태그 안에 style="color:blue;"가 들어간 모습을 확인하고 실행하세요. 아래 색상 버튼으로 빠르게 바꿔 볼 수도 있어요.',
+mission:'blue를 다른 색으로 바꿔 실행하세요. 고수라면 #ff6600 같은 색 코드에도 도전!',
+hint:'색 이름은 영어로 써요: red, green, purple, orange, hotpink, gold…',
+code:C7,snips:[' style="color:|;"','#ff6600'],colors:['red','green','purple','hotpink','orange'],
+quiz:{q:'style="color:red;" 에서 red는 무엇일까요?',o:['CSS 속성','CSS 값','태그 이름'],a:1,e:'color는 "무엇을 바꿀지"(속성), red는 "어떻게 바꿀지"(값)예요.'},
+check:(c,d)=>{const h=d.querySelector('h1'),m=((h&&h.getAttribute('style'))||'').match(/color\s*:\s*([^;]+)/i);if(!m)return no('h1 시작 태그에 style="color:red;"처럼 넣어 보세요.');const v=m[1].trim();if(!CSS.supports('color',v))return no('사용할 수 있는 색 이름이나 색상 코드를 입력하세요.');if(v.toLowerCase()==='blue')return no('blue를 다른 색으로 바꿔 보세요.');return ok('color: '+v+' 적용! CSS로 첫 디자인 성공 🎨')},
+teacher:'색상 버튼으로 결과 비교 후, 직접 입력에 도전시키기. 속성/값 용어 정확히 짚기.'},
+
+{title:'앱 배경색 바꾸기',minutes:5,group:'CSS',
+learn:'style 태그 안에 CSS 규칙을 모아 쓰면 여러 요소를 한 번에 꾸밀 수 있어요. 규칙은 선택자 { 속성: 값; } 모양이에요. 선택자는 "누구를 꾸밀지" 고르는 부분이에요. body는 화면 전체를 뜻해요.',
+analogy:'선택자는 단체 주문서의 받는 사람이에요. "body 님께: 배경은 하늘색, 가운데 정렬로 부탁해요!"',
+anatomy:[['body','선택자 (누구를?)','a1'],['{ }','규칙 묶음','a2'],['background: lightblue;','속성: 값;','a3']],
+task:'body 규칙의 background와 text-align을 확인하고 실행하세요.',
+mission:'lightblue를 lavender, lightyellow 등 다른 색으로 바꿔 보세요.',
+hint:'중괄호 { }와 세미콜론 ;을 지우지 않도록 조심!',
+code:C8,snips:['background: |;','text-align: center;'],colors:['lavender','lightyellow','pink','lightgreen'],colorProp:'background',
+quiz:{q:'CSS 규칙 body { background: pink; } 에서 body는?',o:['꾸밀 대상을 고르는 선택자','배경색 값','JavaScript 함수'],a:0,e:'선택자는 "누구를 꾸밀까?"를 정해요. body는 화면 전체!'},
+check:(c,d)=>{const m=CSSOF(d).match(/body\s*\{[^}]*?background\s*:\s*([^;}\n]+)/i);if(!m)return no('body { background: 색; } 규칙을 확인하세요.');const v=m[1].trim();if(!CSS.supports('background',v))return no('사용할 수 있는 배경색을 입력하세요.');if(v.toLowerCase()==='lightblue')return no('lightblue를 다른 색으로 바꿔 보세요.');return ok('배경색 '+v+' 적용! 앱 분위기가 확 바뀌었죠?')},
+bug:{desc:'제목이 보라색이어야 하는데 검은색이에요. CSS 어딘가가 고장 났어요!',code:`<style>
+body {
+  background: pink;
+  text-align: center;
+
+h1 { color: purple; }
+</style>
+<h1>🎨 디자인 앱</h1>
+<p>제목이 보라색이면 성공!</p>`,hint:'여는 중괄호 { 의 개수와 닫는 중괄호 } 의 개수를 세어 보세요.',answer:'body 규칙 끝에 } 추가',
+check:(c,d)=>{const s=CSSOF(d);return (s.split('{').length===s.split('}').length)&&/h1\s*\{[^}]*color\s*:\s*purple/i.test(s)?ok('중괄호 짝 맞추기 성공!'):no('중괄호 짝이 아직 안 맞아요. body 규칙은 어디서 끝나야 할까요?')}},
+teacher:'인라인 style(한 개)과 style 태그(여러 개)의 차이. 구조 보기로 body가 화면 전체임을 확인.'},
+
+{title:'버튼을 앱처럼 꾸미기',minutes:5,group:'CSS',
+learn:'디자이너의 눈으로 버튼을 다듬어요. padding은 안쪽 여백, border-radius는 모서리 둥글기, font-size는 글자 크기예요. 같은 버튼도 CSS 몇 줄이면 진짜 앱 버튼처럼 변해요.',
+analogy:'버튼은 선물 상자예요. 글자는 선물, padding은 상자 속 쿠션, border-radius는 상자 모서리를 둥글게 깎는 것!',
+anatomy:[['padding','안쪽 여백 (쿠션)','a3'],['border-radius','모서리 둥글기','a4'],['font-size','글자 크기','a1']],
+task:'예제의 button 규칙을 확인하고 실행하세요. 숫자를 바꾸며 디자인 전후를 비교해 보세요.',
+mission:'border-radius: 20px을 0px 또는 40px으로 바꿔 보세요. 버튼 배경색도 바꾸면 더 멋져요!',
+hint:'background는 배경, color는 글자색. px은 화면의 점(픽셀) 단위예요.',
+code:C9,snips:['border-radius: |px;','padding: |px;','font-size: |px;'],
+quiz:{q:'버튼 글자 주변의 "안쪽 여백"을 넓히려면?',o:['border-radius','padding','color'],a:1,e:'padding은 버튼 속 쿠션 같은 안쪽 여백이에요.'},
+check:(c,d)=>{const m=CSSOF(d).match(/button\s*\{[^}]*?border-radius\s*:\s*([^;}\n]+)/i);if(!m)return no('button 규칙 안의 border-radius를 찾을 수 없어요.');const v=m[1].trim();if(!CSS.supports('border-radius',v))return no('예: 10px처럼 올바른 모서리 값을 넣으세요.');if(v==='20px')return no('20px을 다른 숫자로 바꿔 보세요.');return ok('border-radius: '+v+' — 모서리 모양이 바뀌었죠? 디자이너 임무 완료 🎨')},
+teacher:'수치를 극단적으로(0px, 100px) 바꿔 보게 하면 재미있어함. CSS 파트 마무리.'},
+
+{title:'버튼에 기능 넣기',minutes:5,group:'JS',
+learn:'드디어 전선 연결! JavaScript는 "어떤 사건(이벤트)이 생기면 → 무엇을 할지"를 정해요. onclick은 "클릭하면", alert()는 "알림을 띄워라"라는 뜻이에요.',
+analogy:'초인종이에요. 버튼을 누르면(이벤트) 딩동 소리가 나요(동작). onclick이 버튼과 소리를 잇는 전선이에요.',
+anatomy:[['onclick=','언제? 클릭하면','a1'],['alert(','무엇을? 알림을','a2'],["'안녕하세요!'",'보여 줄 내용','a3'],[')','끝','a4']],
+task:'결과창에서 버튼을 눌러 보세요. 이 교실에서는 알림이 결과창 안에 표시돼요.',
+mission:'"안녕하세요!"를 재미있는 안내 문구로 바꾸세요.',
+hint:'큰따옴표 " " 안에 작은따옴표 \' \'가 들어 있어요. 따옴표 짝을 지우지 않도록 조심!',
+code:C10,snips:[' onclick="alert(\'|\')"'],
+quiz:{q:'클릭, 입력, 터치처럼 사용자가 일으키는 사건을 뭐라고 할까요?',o:['이벤트(event)','태그(tag)','선택자(selector)'],a:0,e:'앱은 이벤트를 기다렸다가 반응해요. 게임 버튼, 좋아요 버튼 모두 이벤트!'},
+check:(c,d)=>{const b=d.querySelector('button[onclick]'),oc=b?b.getAttribute('onclick'):'';if(!/alert\s*\(/.test(oc))return no('버튼에 onclick="alert(\'...\')"가 있는지 확인하세요.');if(oc.includes('안녕하세요!'))return no('알림 문구를 바꿔 보세요.');return ok('전선 연결 완료! ⚡ 결과창에서 버튼을 눌러 확인하세요.')},
+teacher:'브라우저 기본 알림 대신 결과창 내부 알림 제공. 5단계의 "안 눌리던 버튼"을 상기시키며 JS의 역할 정리.'},
+
+{title:'화면 내용 바꾸기',minutes:5,group:'JS',
+learn:'id는 요소에 붙이는 하나뿐인 이름표예요. JavaScript는 getElementById("result")로 그 이름표를 찾아서 textContent(글자 내용)를 바꿔요. function은 여러 명령을 묶어 이름을 붙인 주문서예요.',
+analogy:'교실에서 "result 학생, 일어나서 이렇게 말해!"라고 부르는 것과 같아요. 이름을 틀리게 부르면 아무도 대답하지 않아요.',
+anatomy:[['document','이 페이지에서','a2'],['.getElementById("result")','result 이름표를 찾아서','a1'],['.textContent = "…"','글자를 바꿔라','a3']],
+task:'예제를 실행하고 미션 확인 버튼을 눌러 보세요. 구조 보기로 p의 위치도 확인해요.',
+mission:'"🎉 미션 성공!" 문장을 나만의 문장으로 바꾸세요.',
+hint:'result라는 이름이 HTML(id="result")과 JavaScript("result")에서 똑같아야 해요.',
+code:C11,snips:['id="|"','.textContent = "|";'],
+quiz:{q:'HTML에 <p id="score">가 있어요. JavaScript로 이 요소를 찾는 코드는?',o:['getElementById("score")','getElementById("p")','getElementById(score)'],a:0,e:'id 이름표를 큰따옴표 안에 정확히 써야 찾을 수 있어요. 대소문자도 구별해요!'},
+check:(c,d)=>{const s=ST(d);if(!/textContent\s*=/.test(s))return no('.textContent = "..." 부분이 사라졌어요.');if(s.includes('🎉 미션 성공!'))return no('"🎉 미션 성공!" 문장을 바꿔 보세요.');const m=idCheck(d);if(m)return no('이름표 "'+m+'"를 HTML에서 찾을 수 없어요. 철자를 확인하세요.');return ok('이름표로 찾아서 바꾸기 성공! 진짜 앱의 화면도 이렇게 바뀌어요.')},
+bug:{desc:'버튼을 누르면 빨간 오류가 떠요. 오류 메시지의 null은 "못 찾았다"는 뜻이에요!',code:`<h1>미션 앱</h1>
+<p id="result">버튼을 눌러보세요!</p>
+<button onclick="change()">미션 확인</button>
+<script>
+function change() {
+  document.getElementById("resutl")
+    .textContent = "🎉 미션 성공!";
+}
+<\/script>`,hint:'HTML의 id와 JavaScript가 찾는 이름을 한 글자씩 비교해 보세요.',answer:'"resutl" → "result" (철자 오류)',
+check:(c,d)=>{const m=idCheck(d);return !m&&/getElementById/.test(ST(d))?ok('이름표 철자 수리 완료!'):no(m?'"'+m+'"라는 이름표는 HTML에 없어요. 철자를 비교해 보세요.':'getElementById 코드가 사라졌어요.')}},
+teacher:'getElementById를 "이름표 찾기"로 설명. 버그 헌터의 null 오류를 일부러 보여 주면 오류 메시지 읽는 법 지도에 좋음.'},
+
+{title:'사용자 입력값 활용하기',minutes:5,group:'JS',
+learn:'value는 입력창에 적힌 값이에요. var name은 값을 잠깐 담아 두는 상자(변수)를 만들어요. + 기호로 글자와 글자를 이어 붙일 수 있어요.',
+analogy:'변수는 이름표 붙은 상자예요. "name" 상자에 친구가 쓴 별명을 담았다가, 필요할 때 꺼내서 문장에 붙여요.',
+anatomy:[['var name','상자 이름','a4'],['=','담아라','a2'],['…("name").value','입력창의 값','a1'],['name + "님…"','이어 붙이기','a3']],
+task:'예제를 실행한 뒤 가상 별명을 입력하고 확인을 누르세요. 별명을 바꿔 여러 번 해 보세요.',
+mission:'"님, 환영합니다!"를 나만의 문구로 바꾸세요.',
+hint:'별명을 읽는 name과 결과를 보여 주는 result는 서로 다른 이름표예요.',
+code:C12,snips:['.value','+ "|"'],
+quiz:{q:'(예측) 입력창에 "코딩왕"을 적고 확인을 누르면?',o:['name님, 환영합니다!','코딩왕님, 환영합니다!','아무것도 안 나온다'],a:1,e:'name 상자에 "코딩왕"이 담기고, +로 뒤 문장과 이어 붙여져요.'},
+check:(c,d)=>{const s=ST(d);if(!/\.value/.test(s))return no('.value가 사라졌어요. 예제를 다시 불러와 보세요.');if(s.includes('님, 환영합니다!'))return no('환영 문구를 나만의 문구로 바꿔 보세요.');const m=idCheck(d);if(m)return no('이름표 "'+m+'"를 HTML에서 찾을 수 없어요.');return ok('입력 → 처리 → 출력! 모든 앱의 기본 원리를 완성했어요 ⚡')},
+teacher:'입력(input) → 처리(function) → 출력(result) 흐름을 칠판에 그려 주기. JS 파트 마무리.'},
+
+{title:'랜덤 미션 앱 완성',minutes:10,group:'BUILD',
+learn:'HTML + CSS + JavaScript 합체! 배열 [ ]은 여러 값을 담는 목록 상자예요. Math.random()은 0 이상 1 미만의 무작위 수를 만들고, 개수를 곱해 내림하면 무작위 번호가 나와요. count++는 숫자를 1 올려요.',
+analogy:'뽑기 통을 떠올려 보세요. missions는 쪽지가 든 통, Math.random()은 눈 감고 손 넣기, missions[n]은 뽑힌 n번 쪽지예요.',
+anatomy:[['missions','목록 (배열)','a4'],['Math.random() * missions.length','0~개수 사이 무작위 수','a2'],['Math.floor(…)','소수점 버림 → 번호','a1'],['missions[n]','n번째 쪽지','a3']],
+task:'완성 예제를 실행하세요. 미션 뽑기와 다시 시작을 모두 눌러 보고, 코드에서 HTML·CSS·JS 부분을 각각 찾아보세요.',
+mission:'목록에 새로운 미션을 하나 추가하고 테스트하세요. (미션 6개 이상)',
+hint:'문자열 사이 쉼표를 잊지 마세요. 노란 "", 조각을 쓰면 편해요. 같은 미션이 연속으로 나올 수도 있어요.',
+code:C13,snips:['"|",'],
+quiz:{q:'목록 ["떡볶이","김밥","라면"]에서 "떡볶이"는 몇 번일까요?',o:['0번','1번','3번'],a:0,e:'컴퓨터는 0부터 세요! 그래서 3개짜리 목록의 번호는 0, 1, 2예요.'},
+check:c=>{const it=items(c);if(!it)return no('var missions = [ ... ] 목록을 찾을 수 없어요.');if(missingComma(c))return no('목록 항목 사이에 쉼표(,)가 빠졌어요.');if(it.length<6)return no('지금 미션이 '+it.length+'개예요. 하나 더 추가해 보세요!');return ok('미션 '+it.length+'개! 뽑기를 여러 번 눌러 새 미션이 나오는지 테스트하세요 🚀')},
+bug:{desc:'뽑기 버튼을 눌러도 아무것도 안 나오고 빨간 오류가 떠요!',code:`<h1>🍀 행운 뽑기</h1>
+<p id="result">?</p>
+<button onclick="pick()">뽑기</button>
+<script>
+var missions = [
+  "오늘은 행운의 날 🍀",
+  "좋은 소식이 와요 📬"
+  "맛있는 걸 먹어요 🍰"
+];
+function pick() {
+  var n = Math.floor(Math.random() * missions.length);
+  document.getElementById("result").textContent = missions[n];
+}
+<\/script>`,hint:'목록 항목 사이에는 쉼표가 있어야 해요. 마지막 항목 뒤에는 없어도 돼요.',answer:'"좋은 소식이 와요 📬" 뒤에 쉼표(,) 추가',
+check:c=>{const it=items(c)||[];return !missingComma(c)&&it.length>=3?ok('쉼표 하나로 앱이 살아났어요!'):no('아직 쉼표가 빠진 곳이 있어요. 각 줄 끝을 확인하세요.')}},
+teacher:'늦은 학생은 이 단계부터 완성 예제 제공. 랜덤은 중복을 허용함을 설명. 0부터 세는 이유 짚기.'},
+
+{title:'나만의 앱으로 변신',minutes:8,group:'BUILD',
+learn:'개발자는 바퀴를 다시 발명하지 않아요. 잘 동작하는 코드를 재사용하고, 내용과 디자인만 바꿔 새 앱을 만들어요. 똑같은 뽑기 구조로 메뉴 추천, 게임 선택, 응원 앱을 모두 만들 수 있어요!',
+analogy:'같은 레고 설계도로 색깔 블록만 바꿔 끼우면 완전히 다른 작품이 되는 것과 같아요.',
+task:'아래 템플릿을 고르거나, 1단계에서 만든 아이디어 카드로 시작하세요. 제목·설명·배경색·버튼·목록을 바꿀 수 있어요.',
+mission:'나만의 앱 제목과 랜덤 항목 3개 이상을 만들어 보세요.',
+hint:'템플릿은 목록 뽑기 구조를 유지해요. 퀴즈 템플릿은 문제 뽑기이며 채점 기능은 없어요.',
+code:C13,snips:['"|",'],
+quiz:{q:'개발자가 기존 코드를 재사용하는 가장 큰 이유는?',o:['처음부터 다 만들면 멋있어서','검증된 구조로 빠르고 안전하게 만들 수 있어서','코드를 길게 쓰기 위해서'],a:1,e:'잘 동작하는 구조를 재사용하면 시간도 실수도 줄어요.'},
+check:c=>{const h=T(P(c),'h1')||'';if(!h||h==='🎲 오늘의 랜덤 미션')return no('앱 제목(h1)을 나만의 제목으로 바꿔 보세요.');const it=items(c);if(!it||it.length<3)return no('랜덤 항목을 3개 이상 만들어 보세요.');if(missingComma(c))return no('목록 항목 사이에 쉼표(,)가 빠졌어요.');if(it.join('|')===DEFAULT_MISSIONS.join('|'))return no('목록 항목을 나만의 내용으로 바꿔 보세요.');return ok('「'+h+'」 출시 준비 완료! 🚀')},
+teacher:'수준에 따라 제목·색상만 바꾸거나 기능 확장(항목 10개, 색 변경 등). 개인정보 제외.'},
+
+{title:'친구와 앱 테스트하기',minutes:5,group:'TEST',
+learn:'이번엔 테스터의 눈! 만든 사람은 자기 앱이 당연해 보여서 문제를 놓치기 쉬워요. 그래서 개발자는 다른 사람이 앱을 써 보게 하고, 사용자·디자이너·개발자의 세 관점으로 꼼꼼히 확인해요.',
+analogy:'"버그(bug)"는 원래 벌레라는 뜻이에요. 1947년 컴퓨터 고장의 원인으로 진짜 나방이 발견된 유명한 일화가 있어요. 버그를 잡는 일은 디버깅(debugging)!',
+task:'완성한 앱을 실행하고 친구와 기기를 바꿔 써 보세요. 아래 네 관점(사용자·디자이너·개발자·안전)의 체크리스트를 확인하세요.',
+mission:'체크리스트를 모두 확인하세요. 안전 점검까지 통과해야 공개할 수 있어요!',
+hint:'무작위 결과는 중복될 수 있어요. 여러 번 눌러 확인하세요.',
+code:null,useProject:true,
+quiz:{q:'앱의 오류(버그)를 찾아 고치는 일을 뭐라고 할까요?',o:['디자인','디버깅','다운로드'],a:1,e:'오류는 실패가 아니라 앱을 더 좋게 만드는 단서예요!'},
+check:()=>state.tests.length>=TESTS.length?ok('테스트 통과! 사용자 관점까지 갖춘 진짜 개발자예요 🔍'):no('체크리스트 '+state.tests.length+' / '+TESTS.length+' 확인. 모든 항목을 확인하세요.'),
+teacher:'짝을 지어 7개 항목 확인. 친구 앱에서 버그를 찾아 주면 칭찬 — 오류를 실패가 아닌 디버깅으로 설명.'},
+
+{title:'발표하고 개발자 되기',minutes:5,group:'TEST',
+learn:'오늘 만든 것은 인터넷 브라우저에서 바로 실행되는 웹앱이에요. 앱스토어에서 설치하는 앱(네이티브 앱)과 만드는 방법은 다르지만, 기획 → 개발 → 테스트 → 발표라는 과정은 똑같아요!',
+analogy:'오늘 여러분은 한 시간 반 동안 기획자 → 건축가 → 디자이너 → 프로그래머 → 테스터 → 발표자의 모자를 모두 써 봤어요.',
+task:'내 앱을 30초 동안 소개해 보세요: ① 앱 이름 ② 만든 이유 ③ 주요 기능 ④ 다음에 추가하고 싶은 기능',
+mission:'아래 역할 짝맞추기에서 HTML·CSS·JavaScript의 역할을 맞혀 보세요.',
+hint:'집 비유를 떠올려 보세요: 벽과 기둥, 페인트, 전기와 스위치!',
+code:null,useProject:true,
+quiz:{q:'오늘 만든 웹앱에 대한 설명으로 맞는 것은?',o:['앱스토어에서만 설치할 수 있다','브라우저에서 바로 실행된다','HTML 없이 만들어졌다'],a:1,e:'웹앱은 설치 없이 브라우저에서 실행돼요.'},
+check:()=>state.match.html==='1'&&state.match.css==='2'&&state.match.js==='3'?ok('완벽해요! 세 기술의 역할을 정확히 알고 있어요 🎓'):no('아직 맞지 않는 짝이 있어요. 집 비유를 다시 떠올려 보세요.'),
+teacher:'2~3명 발표. 웹앱과 네이티브 앱 차이 정리. 인증서 화면을 캡처하게 하면 마무리 만족도가 높음. 저장은 선택 사항.'}
+];
+
+/* ===== 상태 ===== */
+if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i])}}
+const $=id=>document.getElementById(id),key='modam-coding-v2';
+const fresh=()=>({step:0,done:[],drafts:{},project:null,tests:[],prep:[],teacher:false,quiz:{},quizTry:{},mission:{},bugs:{},bugDraft:{},idea:{},match:{},nick:'',live:true,xray:false,seenBadges:[]});
+let state=fresh();
+try{const s=JSON.parse(localStorage.getItem(key));if(s&&typeof s==='object')state=Object.assign(state,s)}catch(e){}
+state.step=Math.max(0,Math.min(16,Number(state.step)||0));
+// Preserve intentionally empty drafts across reloads.
+let index=state.step,toastTimer,liveTimer,lastFocus=null;const hist=[];
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));$('storageText').textContent='이 기기에 저장됨'}catch(e){$('storageText').textContent='저장 제한 · 코드 복사 권장'}}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2600)}
+function make(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
+function ask(msg,yes){$('modalMsg').textContent=msg;$('modal').hidden=false;$('modalYes').onclick=()=>{$('modal').hidden=true;yes()};$('modalNo').onclick=()=>{$('modal').hidden=true};$('modalYes').focus()}
+function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const em=['🎉','✨','⭐','💙','🟦','🟩','🎈'];for(let i=0;i<26;i++){const s=make('span',em[i%em.length]);s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*.35)+'s';s.style.fontSize=(16+Math.random()*18)+'px';$('fx').append(s);setTimeout(()=>s.remove(),2300)}}
+
+const groups=[['START','기획','🧭',0,'기획자','"누구를 위해, 무엇을 만들까?"를 고민해요'],['HTML','HTML 뼈대','🧱',2,'건축가','화면에 "무엇이" 있을지 뼈대를 세워요'],['CSS','CSS 디자인','🎨',7,'디자이너','"어떻게 보일까?"를 결정해요'],['JS','JS 기능','⚡',10,'프로그래머','"누르면 무슨 일이?"를 만들어요'],['BUILD','앱 제작','🚀',13,'개발자','세 기술을 합쳐 진짜 앱을 완성해요'],['TEST','테스트·발표','🔍',15,'테스터 & 발표자','사용자의 눈으로 확인하고 세상에 소개해요']];
+const TESTS=[['👀 사용자 관점','제목과 설명만 보고 무슨 앱인지 알 수 있나요?'],['👀 사용자 관점','친구가 설명 없이도 사용할 수 있나요?'],['🎨 디자이너 관점','스마트폰 화면 밖으로 내용이 벗어나지 않나요?'],['🎨 디자이너 관점','글자와 버튼이 잘 보이고 누르기 편한가요?'],['⚙️ 개발자 관점','버튼을 누르면 결과가 정상적으로 나오나요?'],['⚙️ 개발자 관점','뽑기 횟수가 정확하게 1씩 늘어나나요?'],['⚙️ 개발자 관점','다시 시작 버튼이 모든 것을 처음으로 되돌리나요?'],['🛡️ 안전 관점','나와 다른 사람의 개인정보가 들어 있지 않나요?'],['🛡️ 안전 관점','저작권과 초상권을 침해하지 않았나요?'],['🛡️ 안전 관점','다른 사람에게 불쾌감이나 피해를 주지 않나요?'],['🛡️ 안전 관점','잘못된 정보가 들어 있지 않나요?']];
+const PREP=['아이폰 Safari에서 접속 및 실행 확인','갤럭시 Chrome 또는 삼성 인터넷에서 접속 및 실행 확인','웹주소 및 QR코드 준비','단계별 코드 및 완성 예제 확인','강의장 인터넷 확인','기기 문제 발생 시 2인 1조 준비','개인정보 입력 금지 안내','시간 부족 시 14단계로 이동 준비'];
+const templateData=[['🍕 오늘 뭐 먹지?','오늘의 메뉴를 추천해 드려요.','메뉴 추천','lightyellow',['떡볶이','김밥','돈가스','비빔밥','햄버거']],['🎮 랜덤 게임 추천','친구와 할 게임을 골라요.','게임 선택','lavender',['끝말잇기','스무고개','그림 맞히기','초성 퀴즈']],['📚 공부 미션','오늘의 작은 공부 미션이에요.','미션 뽑기','lightgreen',['영어 단어 5개','수학 문제 1개','책 3쪽 읽기']],['💌 응원 메시지','나에게 응원 한마디!','응원 받기','pink',['오늘도 잘하고 있어!','천천히 해도 괜찮아!','새로운 도전을 응원해!']],['🎨 그림 주제','새로운 그림 아이디어를 찾아요.','주제 뽑기','lightblue',['우주를 여행하는 고양이','구름 위의 마을','바닷속 도서관']],['🧩 오늘의 퀴즈','친구에게 낼 문제를 골라요.','문제 뽑기','lightyellow',['태양계에서 가장 큰 행성은?','한글날은 몇 월 며칠일까?','물은 몇 도에서 얼까?']]];
+const LEVELS=[[0,'🌱 새싹 코더'],[100,'🔧 견습 개발자'],[250,'💻 주니어 개발자'],[400,'🚀 시니어 개발자'],[520,'👑 마스터 개발자']];
+const BADGES=[['🧭 기획자',()=>!!state.mission[0]],['🧱 HTML 건축가',()=>[2,3,4,5,6].every(i=>state.done.includes(i))],['🎨 CSS 디자이너',()=>[7,8,9].every(i=>state.done.includes(i))],['⚡ JS 마법사',()=>[10,11,12].every(i=>state.done.includes(i))],['🐞 버그 헌터',()=>Object.keys(state.bugs).length>=4],['🧠 개념 마스터',()=>L.every((_,i)=>state.quiz[i]>0)],['🚀 앱 런처',()=>[13,14].every(i=>state.done.includes(i))],['🔍 테스터',()=>state.done.includes(15)]];
+const DEMO={html:'<h1>🎲 랜덤 응원</h1><p id="r">버튼을 눌러 보세요</p><button onclick="go()">응원 뽑기</button>',css:'body{font-family:sans-serif;text-align:center;background:#ffe9f3;padding:10px;margin:0}h1{color:#d6336c;margin:8px 0}button{background:#d6336c;color:#fff;border:0;border-radius:20px;padding:12px 26px;font-size:18px}#r{background:#fff;padding:14px;border-radius:12px;font-size:19px;font-weight:700}',js:'var a=["오늘도 멋져! ✨","천천히 해도 괜찮아 🐢","새로운 도전 응원해 🚀","넌 이미 개발자 💻"];function go(){document.getElementById("r").textContent=a[Math.floor(Math.random()*a.length)]}'};
+
+function xp(){let s=0;for(const k in state.quiz)s+=state.quiz[k]||0;return s+Object.keys(state.mission).length*20+Object.keys(state.bugs).length*15}
+function levelIdx(x){let i=0;LEVELS.forEach((l,j)=>{if(x>=l[0])i=j});return i}
+function earned(){return BADGES.filter(b=>b[1]()).map(b=>b[0])}
+function snapshot(){return{lv:levelIdx(xp()),badges:earned()}}
+function afterGain(before){updateHud();const lv=levelIdx(xp()),nb=earned().filter(b=>!before.badges.includes(b));if(nb.length){toast('🏅 새 배지 획득! '+nb.join(', '));confetti()}else if(lv>before.lv){toast('🎉 레벨 업! '+LEVELS[lv][1]);confetti()}}
+function updateHud(){const x=xp(),e=earned();$('level').textContent=LEVELS[levelIdx(x)][1];$('xp').textContent='⭐ '+x+' XP';$('badgeMini').textContent='🏅 '+e.length+' / '+BADGES.length;const bx=$('badges');bx.replaceChildren();BADGES.forEach(b=>bx.append(make('span',b[0],'badge'+(e.includes(b[0])?'':' off'))))}
+
+/* ===== 코드 관리 ===== */
+function projectCode(){return state.project===null?(state.drafts[13]??L[13].code):state.project}
+function currentCode(){if(index===0)return '';if(index>=13)return projectCode();if(Object.prototype.hasOwnProperty.call(state.drafts,index))return state.drafts[index];return L[index].blank?'':(L[index].code||'')}
+function saveDraft(){if(index===0)return;if(index>=13){state.project=$('code').value;state.drafts[13]=state.project;}else state.drafts[index]=$('code').value;persist()}
+function pushHist(){hist.push($('code').value);if(hist.length>30)hist.shift()}
+function setCode(c){clearTimeout(liveTimer);pushHist();$('code').value=c;saveDraft();run();syncQuick();setTimeout(()=>jumpTo(FOCUS[index]),0)}
+function replaceCode(c){if($('code').value!==c&&$('code').value.trim())ask('지금 코드를 바꿀까요? (↶ 되돌리기로 돌아올 수 있어요)',()=>setCode(c));else setCode(c)}
+function insert(text){let t=(lastFocus&&document.contains(lastFocus))?lastFocus:$('code');if(t===$('code'))pushHist();const caret=text.indexOf('|');text=text.replace('|','');const s=t.selectionStart??t.value.length,e=t.selectionEnd??s;t.value=t.value.slice(0,s)+text+t.value.slice(e);const pos=s+(caret>=0?caret:text.length);try{t.setSelectionRange(pos,pos)}catch(_){}t.focus({preventScroll:true});t.dispatchEvent(new Event('input'))}
+
+/* ===== 실행기 (외부 연결 차단 샌드박스) ===== */
+const XRAY="document.addEventListener('DOMContentLoaded',function(){var s=document.createElement('style');s.textContent='[data-x]{outline:2px dashed #e5532f!important;outline-offset:1px}[data-x]::before{content:attr(data-x);display:inline-block;font:700 10px/1.5 monospace;background:#e5532f;color:#fff;padding:0 4px;margin-right:4px;border-radius:3px;vertical-align:middle;letter-spacing:0;text-transform:none}';document.head.appendChild(s);var els=document.body.querySelectorAll('*');for(var i=0;i<els.length;i++){var el=els[i];if(/^(SCRIPT|STYLE|BR)$/.test(el.tagName))continue;el.setAttribute('data-x',el.tagName.toLowerCase())}});";
+const tokens=Object.create(null);
+const activeRuns=new WeakMap();
+function buildDoc(code,token,xray){const boot=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html{overflow-wrap:anywhere}body{font-family:system-ui,sans-serif}input,button{font-size:16px;max-width:100%}img{max-width:100%}</style><script>(function(){var token=${JSON.stringify(token)};function send(m){parent.postMessage({lab:token,message:String(m)},'*')}document.addEventListener('DOMContentLoaded',function(){parent.postMessage({lab:token,ready:true},'*')});window.addEventListener('error',function(e){if(e.message)send(e.message)});window.addEventListener('unhandledrejection',function(e){send(e.reason)});window.alert=function(m){var old=document.getElementById('__classAlert');if(old)old.remove();var d=document.createElement('div');d.id='__classAlert';d.style.cssText='position:fixed;inset:10px 10px auto;z-index:99999;background:white;color:#172b46;border:2px solid #2458bd;border-radius:12px;padding:16px;box-shadow:0 4px 18px #0003;font:16px system-ui,sans-serif;text-align:left';var p=document.createElement('p');p.style.margin='0 0 10px';p.textContent='🔔 '+String(m);var b=document.createElement('button');b.textContent='확인';b.onclick=function(){d.remove()};d.appendChild(p);d.appendChild(b);document.body.appendChild(d)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a){e.preventDefault()}},true);${xray?XRAY:''}})();<\/script>`;
+if(/<head(?:\s[^>]*)?>/i.test(code))return code.replace(/<head(?:\s[^>]*)?>/i,m=>m+boot);return '<!doctype html><html lang="ko"><head><meta charset="utf-8">'+boot+'</head><body>'+code+'</body></html>'}
+// Keep student scripts isolated, and only report success after the preview responds.
+function basicPreview(frame,code,xray){
+  // Use inert template parsing; only render the explicitly supported HTML-only lesson elements.
+  const tpl=document.createElement('template');tpl.innerHTML=code;
+  const allowed=new Set('H1 H2 H3 H4 H5 H6 P DIV SPAN B STRONG I EM U BR HR UL OL LI BUTTON INPUT LABEL SMALL SECTION MAIN HEADER FOOTER BLOCKQUOTE PRE CODE'.split(' '));
+  const attrs=new Set(['id','class','title','placeholder','type','value','disabled','checked','readonly','min','max','step','maxlength','aria-label','for']);
+  for(const e of tpl.content.querySelectorAll('*')){
+    if(!allowed.has(e.tagName)||Array.from(e.attributes).some(a=>!attrs.has(a.name)))return false;
+    if(e.tagName==='INPUT'&&!['text','number','checkbox','radio','search','email','tel','date','time','range','button','password'].includes((e.getAttribute('type')||'text').toLowerCase()))return false;
+  }
+  const host=document.createElement('div');host.className=frame.className+' basic-preview';host.style.cssText='padding:8px;overflow:auto;background:white;color:#111';
+  const root=host.attachShadow({mode:'open'}),content=document.createElement('div');content.style.cssText='font:16px system-ui,sans-serif;color:#111;overflow-wrap:anywhere';
+  const style=document.createElement('style');style.textContent='input,button{font-size:16px;max-width:100%;box-sizing:border-box}'+(xray?'[data-x]{outline:2px dashed #e5532f;outline-offset:1px}[data-x]::before{content:attr(data-x);display:inline-block;font:700 10px monospace;color:white;background:#e5532f;padding:2px 4px;margin-right:4px}':'');root.append(style);
+  function add(n,d){if(n.nodeType===3){d.append(document.createTextNode(n.textContent));return}if(n.nodeType!==1)return;const e=document.createElement(n.tagName.toLowerCase());for(const a of n.attributes)e.setAttribute(a.name,a.value);if(xray)e.setAttribute('data-x',n.tagName.toLowerCase());for(const child of n.childNodes)add(child,e);d.append(e)}
+  for(const n of tpl.content.childNodes)add(n,content);root.append(content);frame.after(host);frame.hidden=true;return true;
+}
+function previewNotice(frame,message){
+  if(frame.nextElementSibling?.classList.contains('basic-preview'))frame.nextElementSibling.remove();
+  const host=document.createElement('div');host.className=frame.className+' basic-preview';host.style.cssText='padding:18px;overflow:auto;background:white;color:#172b46';
+  host.append(make('b','미리보기 안내'),make('p',message));frame.after(host);frame.hidden=true;
+}
+function runIn(frame,code,statusEl,xray){
+  const old=activeRuns.get(frame);if(old){clearTimeout(old.timer);delete tokens[old.token]}
+  if(frame.nextElementSibling?.classList.contains('basic-preview'))frame.nextElementSibling.remove();
+  // For simple HTML-only practice, show a direct preview immediately.
+  if(basicPreview(frame,code,xray)){
+    activeRuns.delete(frame);frame.removeAttribute('src');frame.removeAttribute('srcdoc');
+    statusEl.className='status';statusEl.textContent=code.trim()?'HTML 실행 완료! 결과를 확인하세요.':'코드가 비어 있어요. 코드를 입력해 보세요.';if(!code.trim())previewNotice(frame,'왼쪽 편집기에 코드를 입력하면 실행 결과가 여기에 나타나요.');
+    return;
+  }
+  frame.hidden=false;
+  const t=Math.random().toString(36).slice(2),doc=buildDoc(code,t,xray);
+  const r={frame,statusEl,token:t,timer:null,ready:false,error:false};activeRuns.set(frame,r);tokens[t]=r;
+  statusEl.className='status';statusEl.textContent='실행 결과를 확인하는 중…';
+  function failed(){if(activeRuns.get(frame)!==r||r.ready)return;delete tokens[t];if(basicPreview(frame,code,xray)){statusEl.textContent='브라우저 미리보기가 제한되어 기본 HTML 결과를 표시했어요. CSS·JavaScript 실습은 파일을 Chrome 또는 Safari에서 직접 열어 주세요.'}else{statusEl.className='status error';statusEl.textContent='미리보기 실행이 제한되었어요.';previewNotice(frame,'이 브라우저에서 CSS·JavaScript 미리보기를 실행하지 못했어요. 학교에서 제공한 웹주소를 Chrome 또는 Safari에서 직접 열어 다시 실행해 주세요.')}}
+  function retry(){if(activeRuns.get(frame)!==r||r.ready)return;try{frame.removeAttribute('srcdoc');frame.src='data:text/html;charset=utf-8,'+encodeURIComponent(doc)}catch(e){failed();return}r.timer=setTimeout(failed,1600)}
+  try{frame.removeAttribute('src');frame.srcdoc=doc}catch(e){retry();return}r.timer=setTimeout(retry,1200);
+}
+function run(){clearTimeout(liveTimer);runIn($('preview'),$('code').value,$('status'),state.xray);if(index===13){const old=$('special').querySelector('.codemap');if(old){const next=codeMap($('code').value);next.open=old.open;old.replaceWith(next)}}}
+function explainErr(m){m=String(m);if(/null/i.test(m))return 'getElementById가 이름표를 못 찾았어요(null). HTML의 id와 철자가 똑같은지 확인하세요.';if(/not defined|Can't find variable/i.test(m))return '이름을 찾을 수 없어요. 함수 이름 철자를 확인하거나, script 안에 다른 문법 오류가 없는지 보세요.';if(/Unexpected end|missing \}/i.test(m))return '닫는 괄호 } 또는 ) 가 빠진 것 같아요.';if(/Unexpected|Invalid|missing|expected/i.test(m))return '문법 오류예요. 쉼표, 따옴표, 괄호의 짝을 확인하세요.';return '따옴표와 괄호의 짝을 확인하세요.'}
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.lab||!tokens[d.lab])return;const r=tokens[d.lab],{frame,statusEl}=r;if(e.source!==frame.contentWindow||activeRuns.get(frame)!==r)return;if(d.ready===true){r.ready=true;clearTimeout(r.timer);if(!r.error){statusEl.className='status';statusEl.textContent='실행 완료! 결과 화면을 확인하세요.'}return}if(typeof d.message!=='string')return;r.error=true;statusEl.className='status error';statusEl.textContent='🐞 오류: '+String(d.message).slice(0,200)+' → '+explainErr(d.message)});
+
+
+/* ===== v6 도우미 ===== */
+const GC={START:['#FFC83D','#FFF2CC','#1B1B32'],HTML:['#FF6B6B','#FFE3E3','#fff'],CSS:['#3B82F6','#DFEBFF','#fff'],JS:['#8B5CF6','#EEE7FF','#fff'],BUILD:['#12B886','#D6F5EA','#fff'],TEST:['#FF8A3D','#FFE8D6','#1B1B32']};
+const FOCUS={2:/<h1>/,3:/<h1>/,4:/<h1>/,5:/<button/,6:/<input/,7:/<h1 style/,8:/background/,9:/border-radius/,10:/onclick/,11:/textContent/,12:/환영합니다/,13:/var missions/,14:/<h1>/};
+function jumpTo(rx,select){const ta=$('code'),v=ta.value,m=rx?v.search(rx):-1;if(m<0)return false;const line=v.slice(0,m).split('\n').length-1,lh=parseFloat(getComputedStyle(ta).lineHeight)||25.6;ta.scrollTop=Math.max(0,(line-1)*lh);if(select){const end=v.indexOf('\n',m);try{ta.focus({preventScroll:true});ta.setSelectionRange(m,end<0?v.length:end)}catch(_){}ta.scrollTop=Math.max(0,(line-1)*lh)}return true}
+function setAccent(g){const c=GC[g]||GC.START,r=document.documentElement.style;r.setProperty('--acc',c[0]);r.setProperty('--accl',c[1]);r.setProperty('--accfg',c[2])}
+let quickRefs=null;
+function quickEditor(){const w=make('div',undefined,'quick');w.append(make('h3','✏️ 쉬운 편집'),make('p','긴 코드에서 찾기 어렵다면 여기서 바꿔요. 바꾼 내용이 코드에 바로 들어가요.','small'));
+const tl=make('label',undefined,'field'),ti=make('input');ti.maxLength=30;tl.append(make('span','앱 제목 (h1)'),ti);
+const ll=make('label',undefined,'field'),li=make('textarea');li.spellcheck=false;ll.append(make('span','랜덤 목록 (한 줄에 하나씩)'),li);
+const msg=make('p','','small');let pushed=false;const once=()=>{if(!pushed){pushHist();pushed=true}};
+ti.onfocus=once;li.onfocus=once;
+const apply=c=>{$('code').value=c;saveDraft();clearTimeout(liveTimer);liveTimer=setTimeout(run,700)};
+ti.oninput=()=>{const c=$('code').value;if(!/<h1>[\s\S]*?<\/h1>/.test(c)){msg.textContent='코드에서 <h1> 제목을 찾을 수 없어요.';return}msg.textContent='';apply(c.replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+esc(ti.value)+'</h1>'))};
+li.oninput=()=>{const c=$('code').value,rx=/var missions\s*=\s*\[[\s\S]*?\];/;if(!rx.test(c)){msg.textContent='코드에서 목록(var missions = [ ])을 찾을 수 없어요. 완성 예제를 불러와 주세요.';return}const lines=li.value.split('\n').map(x=>x.trim()).filter(Boolean);msg.textContent='목록 '+lines.length+'개';apply(c.replace(rx,'var missions = '+JSON.stringify(lines,null,2)+';'))};
+w.append(tl,ll,msg);quickRefs={ti,li,msg};syncQuick();return w}
+function syncQuick(){if(!quickRefs||!document.contains(quickRefs.ti))return;const c=$('code').value,h=P(c).querySelector('h1');if(document.activeElement!==quickRefs.ti)quickRefs.ti.value=h?h.textContent.trim():'';if(document.activeElement!==quickRefs.li){const it=items(c);quickRefs.li.value=it?it.join('\n'):'';quickRefs.msg.textContent=it?'목록 '+it.length+'개':''}}
+function promises(){const d=make('details',undefined,'promise');d.open=true;d.append(make('summary','🛡️ 앱을 만들기 전에, 7가지 약속'));
+[['RESPECT','사람을 존중해요','#FF6B6B',[['01','개인정보를 보호해요','이름·전화번호·주소·학교명·비밀번호는 AI에도 앱에도 넣지 않아요.'],['02','저작권·초상권을 존중해요','남의 사진·캐릭터·음악·그림·코드는 허락부터, 친구 사진은 동의부터!'],['03','도움이 되는 앱을 만들어요','놀리거나 평가하는 앱, 차별·피해를 주는 앱은 만들지 않아요.']]],
+['THINK','생각은 내가 해요','#8B5CF6',[['04','AI에 생각을 맡기지 않아요','문제를 찾고 아이디어를 내는 건 나! AI는 돕는 도구예요.'],['05','AI 결과를 꼭 확인해요','AI도 실수해요. 버튼과 정보를 직접 테스트해요.']]],
+['SAFE','안전하게 공개해요','#12B886',[['06','안전한 개발 환경을 써요','모르는 파일 설치·결제 금지, 카메라·위치 권한은 신중하게.'],['07','공개 전 한 번 더 확인해요','배포 전에 선생님·보호자와 함께 살펴봐요.']]]].forEach(([en,ko,col,list])=>{const g=make('div',undefined,'pgroup'),h=make('div',undefined,'ph');h.style.background=col;h.append(make('small',en),document.createTextNode(ko));const ol=make('ol');list.forEach(([n,t,b])=>{const li=make('li'),i=make('i',n);i.style.background=col;const sp=make('span');sp.append(make('b',t),document.createTextNode(b));li.append(i,sp);ol.append(li)});g.append(h,ol);d.append(g)});
+d.append(make('p','좋은 개발자는 사람을 생각하며 만드는 사람이에요. 나의 아이디어 + AI 기술 + 책임감!','small'));return d}
+/* ===== 화면 그리기 ===== */
+function updateProgress(){const n=state.done.length;$('bar').style.width=(n/17*100)+'%';$('progressText').textContent='완료 '+n+' / 17';document.querySelector('.progress').setAttribute('aria-valuenow',n);$('selfDone').textContent=state.mission[index]?'':state.done.includes(index)?'완료 표시 취소':'검사 없이 스스로 완료로 표시';$('selfDone').hidden=!!state.mission[index];$('steps').replaceChildren();L.forEach((l,i)=>{const b=make('button',(i+1)+(state.done.includes(i)?' ✓':''));b.className=(state.done.includes(i)?'done ':'')+(i===index?'current':'');b.title=l.title;b.onclick=()=>go(i);$('steps').append(b)});$('navCount').replaceChildren(document.createTextNode('STEP '+String(index+1).padStart(2,'0')+' / 17'),make('small',groups.find(g=>g[0]===L[index].group)[1]));$('prev').disabled=index===0;$('next').disabled=index===16;updateHud()}
+function checks(target,items,field){target.replaceChildren();const cap=make('p',state[field].length+' / '+items.length+' 완료','small');target.append(cap);let last='';items.forEach((it,i)=>{const grp=Array.isArray(it)?it[0]:'',txt=Array.isArray(it)?it[1]:it;if(grp&&grp!==last){target.append(make('p',grp,'tgroup'));last=grp}const lab=make('label',undefined,'check'),c=make('input');c.type='checkbox';c.checked=state[field].includes(i);c.onchange=()=>{state[field]=c.checked?[...new Set([...state[field],i])]:state[field].filter(x=>x!==i);cap.textContent=state[field].length+' / '+items.length+' 완료';persist()};lab.append(c,make('span',txt));target.append(lab)})}
+function techCards(){const grid=make('div',undefined,'three'),ns='http://www.w3.org/2000/svg';[['HTML','뼈대 · 벽과 기둥','#c45818'],['CSS','디자인 · 인테리어','#2458bd'],['JavaScript','기능 · 전기와 스위치','#08786e']].forEach(([name,role,col],i)=>{const c=make('div',undefined,'tech'),svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 80 80');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',i===0?'M10 35L40 10L70 35M18 30V70H62V30M33 70V47H47V70':i===1?'M10 35L40 10L70 35M18 30V70H62V30M28 42H36V52H28ZM44 42H52V52H44Z':'M42 7L18 43H37L31 73L64 32H44Z');p.setAttribute('stroke',col);p.setAttribute('stroke-width','4');p.setAttribute('stroke-linejoin','round');p.setAttribute('fill',i===2?'#d8f1eb':i===1?'#dce8ff':'none');svg.append(p);c.append(svg,make('b',name),make('span',role));grid.append(c)});return grid}
+function layerDemo(){const w=make('div',undefined,'demo');w.append(make('h3','🔬 앱 해부 실험'),make('p','스위치를 꺼서 기술을 하나씩 빼 보세요. 무엇이 사라지나요?','small'));const sw=make('div',undefined,'switches'),on={html:true,css:true,js:true},fr=make('iframe');fr.setAttribute('sandbox','allow-scripts');fr.className='previewframe demoframe';fr.title='완성 앱 해부 실험';const msg=make('p','','demo-msg');const demoStatus=make('p','','status');const draw=()=>{const code=(on.css?'<style>'+DEMO.css+'</style>':'')+(on.html?DEMO.html:'')+(on.js?'<script>'+DEMO.js+'<\/script>':'');if(!on.html){const old=activeRuns.get(fr);if(old){clearTimeout(old.timer);delete tokens[old.token];activeRuns.delete(fr)}previewNotice(fr,'HTML OFF — 화면의 뼈대가 없어요.');demoStatus.textContent='HTML을 다시 켜서 화면을 확인하세요.';}else runIn(fr,code,demoStatus,false);msg.textContent=!on.html?'HTML이 없으면 화면에 아무것도 없어요. 뼈대가 먼저!':!on.css&&!on.js?'디자인도 기능도 없는 "뼈대만 있는 앱"이에요.':!on.css?'CSS를 끄니 색과 모양이 사라졌죠? 버튼 기능은 그대로예요.':!on.js?'JS를 끄니 버튼을 눌러도 반응이 없어요. 모양은 그대로!':'세 기술이 모두 켜진 완성 앱! 버튼을 눌러 보세요.'};[['html','🧱 HTML'],['css','🎨 CSS'],['js','⚡ JS']].forEach(([k,n])=>{const b=make('button',n+' ON','sw on');b.setAttribute('aria-pressed','true');b.onclick=()=>{on[k]=!on[k];b.textContent=n+(on[k]?' ON':' OFF');b.classList.toggle('on',on[k]);b.setAttribute('aria-pressed',String(on[k]));draw()};sw.append(b)});w.append(sw,fr,msg,demoStatus);w.initDemo=draw;return w}
+function ideaCard(){const w=make('div',undefined,'idea');w.append(make('h3','🧭 나의 앱 아이디어 카드'),make('p','기획자의 질문: 누구의 어떤 고민을, 어떻게 도와줄까요? (실명·학교명 등 개인정보는 쓰지 않아요)','small'));[['name','앱 이름','예: 오늘 뭐 먹지?'],['who','누구를 위한 앱인가요?','예: 메뉴 고민하는 친구들'],['what','어떤 기능이 있나요?','예: 버튼을 누르면 메뉴를 추천해 줘요']].forEach(([k,l,ph])=>{const lab=make('label',undefined,'field'),inp=make('input');inp.value=state.idea[k]||'';inp.placeholder=ph;inp.maxLength=40;inp.oninput=()=>{state.idea[k]=inp.value;persist()};lab.append(make('span',l),inp);w.append(lab)});return w}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function matchGame(){const w=make('div',undefined,'match');w.append(make('h3','🧩 역할 짝맞추기'));const opts=['골라 주세요','뼈대 (무엇이 있나)','디자인 (어떻게 보이나)','기능 (어떻게 움직이나)'];[['html','🧱 HTML'],['css','🎨 CSS'],['js','⚡ JavaScript']].forEach(([k,n])=>{const lab=make('label',undefined,'field'),s=make('select');opts.forEach((o,i)=>{const op=make('option',o);op.value=i?String(i):'';s.append(op)});s.value=state.match[k]||'';s.onchange=()=>{state.match[k]=s.value;persist()};lab.append(make('span',n),s);w.append(lab)});return w}
+function appName(){const h=P(projectCode()).querySelector('h1');return (h&&h.textContent.trim())||state.idea.name||'나의 첫 웹앱'}
+function speech(){const i=state.idea,w=make('div',undefined,'idea');w.append(make('h3','🎤 30초 발표 대본 틀'),make('p','빈칸(○○)을 내 말로 채워 읽어 보세요. 1단계 아이디어 카드 내용이 미리 들어가 있어요.','small'));const ol=make('ol',undefined,'speech');['안녕하세요, 저는 개발자 '+(state.nick||'○○')+'입니다.','제가 만든 앱은 「'+appName()+'」예요.',(i.who?i.who+'을(를) 위해':'○○을(를) 위해')+' 만들었어요.',(i.what?i.what:'버튼을 누르면 ○○이(가) 나와요')+'.','다음에는 ○○ 기능을 추가하고 싶어요!'].forEach(t=>ol.append(make('li',t)));w.append(ol);return w}
+function codeMap(code){const w=make('details',undefined,'codemap');w.append(make('summary','🗺️ 코드 지도 열기 — HTML·CSS·JS가 어디 있는지 색으로 보기'));const lg=make('div',undefined,'cm-legend'),box=make('div',undefined,'cm-lines'),cnt={html:0,css:0,js:0};let mode='html';code.split('\n').forEach(line=>{let m=mode;if(/<style/i.test(line)){m=mode='css'}else if(/<script/i.test(line)){m=mode='js'}cnt[m]++;box.append(make('div',line||' ','cm-'+m));if(/<\/style>|<\/script>/i.test(line))mode='html'});[['html','🧱 HTML (뼈대)'],['css','🎨 CSS (디자인)'],['js','⚡ JS (기능)']].forEach(([k,n])=>lg.append(make('span',n+' '+cnt[k]+'줄','cm-'+k)));w.append(make('p','완성 앱 파일은 <head> 안의 <style>(CSS), <body> 안의 화면(HTML), 맨 아래 <script>(JS)로 나뉘어요. 집의 뼈대·인테리어·전기가 한 파일에 다 들어 있는 셈이에요!','small'),lg,box);return w}
+function cert(){const w=make('div',undefined,'cert');const app=appName();const who=make('div',state.nick||'(가상 별명)','who');const lab=make('label',undefined,'field'),inp=make('input');inp.placeholder='인증서에 쓸 가상 별명 (실명 X)';inp.maxLength=12;inp.value=state.nick||'';inp.oninput=()=>{state.nick=inp.value;who.textContent=inp.value||'(가상 별명)';persist()};lab.append(inp);const bd=make('div',undefined,'badges');earned().forEach(b=>bd.append(make('span',b,'badge')));w.append(make('div','MODAM MOBILE APP DEVELOPER','top'),make('h3','🏅 앱 개발자 인증서'),who,make('p','위 개발자는 스마트폰으로 HTML·CSS·JavaScript를 익히고, 기획부터 테스트까지 거쳐 웹앱을 완성했습니다.','small'),make('p','대표 앱: 「'+app+'」','app'),make('p',LEVELS[levelIdx(xp())][1]+' · ⭐ '+xp()+' XP','app'),bd,make('p',new Date().toLocaleDateString('ko-KR'),'small'),lab,make('p','📸 화면을 캡처해서 간직하세요!','small'));return w}
+function renderSpecial(){const s=$('special'),mx=$('missionExtra');s.replaceChildren();mx.replaceChildren();$('certBox').replaceChildren();$('quickBox').replaceChildren();quickRefs=null;if(index===13||index===14){$('quickBox').append(quickEditor());syncQuick()}
+if(index===0){const demo=layerDemo();s.append(techCards(),demo,promises());demo.initDemo();mx.append(ideaCard())}
+if(index===13){s.append(codeMap($('code').value||C13))}
+if(index===1){const loop=make('div',undefined,'loop');['✍️ 쓰기','▶ 실행','👀 확인','🔧 고치기'].forEach((t,i)=>{loop.append(make('span',t));loop.append(make('i',i<3?'→':'↺'))});s.append(loop,make('p','💡 편집기 위의 기호 버튼(< > / = ")을 누르면 영문 키보드로 바꾸지 않아도 코딩 기호가 들어가요. 노란 버튼은 자주 쓰는 코드 조각이에요.','notice'))}
+if(index===14){if(state.idea.name){const b=make('button','🧭 내 아이디어 카드로 제목 바꾸기: 「'+state.idea.name+'」','primary');b.style.width='100%';b.onclick=()=>{const c=$('code').value.replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+esc(state.idea.name)+'</h1>').replace(/<p>버튼을 눌러[\s\S]*?<\/p>/,'<p>'+esc(state.idea.what||'버튼을 눌러 보세요!')+'</p>');setCode(c);toast('아이디어 카드를 적용했어요. 이제 목록을 바꿔 보세요!')};s.append(b)}const grid=make('div',undefined,'templates');templateData.forEach(t=>{const b=make('button',t[0]);b.onclick=()=>ask('「'+t[0]+'」 템플릿으로 현재 프로젝트를 바꿀까요?',()=>{const c=C13.replace('🎲 오늘의 랜덤 미션',t[0]).replace('버튼을 눌러 미션을 확인하세요!',t[1]).replace('>미션 뽑기<','>'+t[2]+'<').split('어떤 미션이 나올까요?').join('어떤 결과가 나올까요?').split('lavender').join(t[3]).replace(/var missions = \[[\s\S]*?\];/,'var missions = '+JSON.stringify(t[4],null,2)+';');setCode(c);toast('템플릿을 적용했어요. 내용을 나만의 것으로 바꿔 보세요!')});grid.append(b)});s.append(make('h3','📦 앱 템플릿 고르기'),grid)}
+if(index===15){const c=make('div');checks(c,TESTS,'tests');mx.append(make('h3','🔍 네 가지 관점 테스트'),c)}
+if(index===16){const tb=make('table',undefined,'table');tb.innerHTML='<thead><tr><th></th><th>🌐 웹앱 (오늘 만든 것)</th><th>📱 네이티브 앱</th></tr></thead><tbody><tr><td>실행</td><td>브라우저에서 바로</td><td>앱스토어에서 설치</td></tr><tr><td>언어</td><td>HTML·CSS·JavaScript</td><td>Swift, Kotlin 등</td></tr><tr><td>공통점</td><td colspan="2">기획 → 개발 → 테스트 → 발표</td></tr></tbody>';s.append(tb,speech());mx.append(matchGame());if(state.mission[16]||state.done.length>=17)$('certBox').append(cert())}}
+function renderQuiz(){const q=L[index].quiz,box=$('quizOpts'),fb=$('quizFb');$('quizQ').textContent=q.q;box.replaceChildren();fb.textContent='';fb.className='fb';const solved=state.quiz[index]>0;q.o.forEach((t,i)=>{const b=make('button',t);b.type='button';if(solved&&i===q.a)b.className='right';b.onclick=()=>{if(state.quiz[index]>0)return;if(i===q.a){const before=snapshot();state.quiz[index]=(state.quizTry[index]||0)===0?10:5;b.className='right';fb.className='fb good';fb.textContent='⭕ 정답! +'+state.quiz[index]+' XP · '+q.e;persist();afterGain(before)}else{state.quizTry[index]=(state.quizTry[index]||0)+1;b.className='wrong';b.disabled=true;fb.className='fb bad';fb.textContent='❌ 아쉬워요! 위의 "쉽게 말하면"을 다시 읽고 골라 보세요.';persist()}};box.append(b)});if(solved){fb.className='fb good';fb.textContent='⭕ 해결 완료 · '+q.e}}
+function renderBug(){const box=$('bugBox');box.replaceChildren();const bug=L[index].bug;if(!bug)return;const w=make('div',undefined,'bug'),head=make('div',undefined,'between');const badge=make('span',state.bugs[index]?'✅ 해결 완료':'+15 XP','small');head.append(make('b','🐞 보너스: 버그 헌터'),badge);const ta=make('textarea','','bugcode');ta.spellcheck=false;['autocapitalize','autocorrect','autocomplete'].forEach(a=>ta.setAttribute(a,'off'));ta.setAttribute('wrap','off');ta.setAttribute('aria-label','버그가 있는 코드');ta.value=state.bugDraft[index]??bug.code;ta.oninput=()=>{state.bugDraft[index]=ta.value;persist()};ta.onfocus=()=>{lastFocus=ta};const fr=make('iframe');fr.className='previewframe bugframe';fr.setAttribute('sandbox','allow-scripts');fr.title='버그 코드 실행 결과';const st=make('div','','status'),fb=make('p','','fb'),row=make('div',undefined,'toolbar');const bRun=make('button','▶ 실행해 보기'),bChk=make('button','🔍 고쳤어요! 검사','primary'),bRe=make('button','처음 버그로');bRun.onclick=()=>runIn(fr,ta.value,st);bChk.onclick=()=>{runIn(fr,ta.value,st);const r=bug.check(ta.value,P(ta.value));if(r.ok){const before=snapshot(),first=!state.bugs[index];state.bugs[index]=true;persist();fb.className='fb good';fb.textContent='🐞➡️✅ '+r.msg+(first?' (+15 XP)':'');badge.textContent='✅ 해결 완료';if(first){confetti();afterGain(before)}}else{fb.className='fb bad';fb.textContent='🔧 '+r.msg}};bRe.onclick=()=>{ta.value=bug.code;state.bugDraft[index]=bug.code;persist();runIn(fr,ta.value,st)};const hint=make('details',undefined,'hint');hint.append(make('summary','버그 힌트'),make('p',bug.hint));row.append(bRun,bChk,bRe);w.append(head,make('p',bug.desc,'small'),ta,row,fb,st,fr,hint);box.append(w);runIn(fr,ta.value,st)}
+function colors(){const box=$('colorTools');box.replaceChildren();const cs=L[index].colors;if(!cs)return;const prop=L[index].colorProp||'color',row=make('div',undefined,'swatches');cs.forEach(c=>{const b=make('button',c);b.style.background=prop==='color'?'#f4f6fb':c;if(prop==='color')b.style.color=c;b.onclick=()=>{const rx=prop==='color'?/(<h1[^>]*color\s*:\s*)[#a-zA-Z0-9]+/:/(body\s*\{[^}]*?background\s*:\s*)[#a-zA-Z0-9]+/;if(!rx.test($('code').value)){toast('먼저 예제를 불러오세요');return}setCode($('code').value.replace(rx,'$1'+c))};row.append(b)});box.append(row)}
+function snips(){const box=$('snips');box.replaceChildren();(L[index].snips||[]).forEach(t=>{const b=make('button',t.replace('|',''));b.type='button';onTap(b,()=>{lastFocus=$('code');insert(t)});box.append(b)})}
+function render(){const l=L[index],g=groups.find(x=>x[0]===l.group);setAccent(l.group);$('label').textContent='STEP '+String(index+1).padStart(2,'0')+' · '+g[1];const start=L.slice(0,index).reduce((a,b)=>a+b.minutes,0);$('time').textContent=start+'~'+(start+l.minutes)+'분 · '+l.minutes+'분';$('role').replaceChildren(make('span',g[2],'ic'),(()=>{const d=make('div');d.append(make('b','지금 나는 '+g[4]+'!'),make('span',g[5]));return d})());['title','learn','task','mission','hint'].forEach(k=>$(k).textContent=l[k]);$('analogyBox').hidden=!l.analogy;$('analogy').textContent=l.analogy||'';const an=$('anatomy');an.replaceChildren();(l.anatomy||[]).forEach(([code,lab,c])=>{const d=make('div',undefined,c);d.append(make('code',code),make('small',lab));an.append(d)});$('anatomyBox').hidden=!l.anatomy;$('teacherNote').replaceChildren(make('div','강사 팁: '+l.teacher),make('div','개념 체크 정답: '+l.quiz.o[l.quiz.a]+(l.bug?' · 버그 정답: '+l.bug.answer:'')));$('lessonSelect').value=String(index);$('workspace').hidden=index===0;lastFocus=null;$('code').value=currentCode();hist.length=0;$('example').textContent=index>=13?'완성 예제':'예제 불러오기';$('previousCode').disabled=index<2||index>=15;$('projectGo').hidden=index>=13;document.querySelectorAll('#route button').forEach((b,i)=>b.classList.toggle('active',groups[i][0]===l.group));$('missionFb').textContent='';$('missionFb').className='fb';if(state.mission[index]){$('missionFb').className='fb good';$('missionFb').textContent='✅ 미션 성공! (+20 XP 획득)'}$('missionTop').replaceChildren(make('b','🎯 미션'),document.createTextNode(l.mission));$('preview').classList.toggle('appview',index>=13);$('jumpBtn').hidden=!FOCUS[index];renderSpecial();renderQuiz();renderBug();colors();snips();updateProgress();if(index!==0)run();else $('preview').srcdoc='';persist();setTimeout(()=>jumpTo(FOCUS[index]),0)}
+function go(i){if(i<0||i>16||i===index)return;clearTimeout(liveTimer);saveDraft();index=i;state.step=i;render();window.scrollTo(0,0)}
+
+/* ===== 이벤트 ===== */
+const KEYS=['<','>','/','=','"',"'",'{','}',':',';','(',')','[',']',',','.','#','!','⇥'];
+function onTap(b,fn){let sx=0,sy=0,moved=false;b.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;moved=false},{passive:true});b.addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8)moved=true},{passive:true});b.addEventListener('touchend',e=>{if(moved)return;e.preventDefault();fn()},{passive:false});b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',fn)}
+KEYS.forEach(k=>{const b=make('button',k);b.type='button';b.setAttribute('aria-label',k==='⇥'?'들여쓰기':k+' 입력');onTap(b,()=>insert(k==='⇥'?'  ':k));$('keys').append(b)});
+$('code').addEventListener('focus',()=>{lastFocus=$('code')});
+$('code').addEventListener('input',()=>{saveDraft();syncQuick();clearTimeout(liveTimer);if(state.live){liveTimer=setTimeout(run,/<script/i.test($('code').value)?1500:700)}});
+$('run').onclick=()=>{clearTimeout(liveTimer);saveDraft();run()};
+const liveUI=()=>{$('liveToggle').textContent='자동 실행 '+(state.live?'ON':'OFF');$('liveToggle').classList.toggle('on',state.live)};
+$('liveToggle').onclick=()=>{clearTimeout(liveTimer);state.live=!state.live;liveUI();persist();if(state.live)run();toast(state.live?'쓰는 즉시 결과가 바뀌어요':'▶ 실행하기를 눌러야 결과가 바뀌어요')};
+const xrayUI=()=>{$('xray').classList.toggle('on',state.xray);$('xray').textContent=state.xray?'🔍 구조 보기 ON':'🔍 구조 보기'};
+$('xray').onclick=()=>{state.xray=!state.xray;xrayUI();persist();run();if(state.xray)toast('빨간 이름표가 태그 이름이에요!')};
+$('example').onclick=()=>replaceCode(L[Math.min(index,13)].code||'');
+$('previousCode').onclick=()=>{const i=index-1;replaceCode(state.drafts[i]??L[i].code??'')};
+$('undoBtn').onclick=()=>{if(!hist.length){toast('되돌릴 기록이 없어요');return}$('code').value=hist.pop();saveDraft();run();syncQuick();toast('이전 코드로 되돌렸어요')};
+$('clear').onclick=()=>{if(!$('code').value.trim())return;ask('코드를 모두 지울까요? (↶ 되돌리기로 돌아올 수 있어요)',()=>setCode(''))};
+$('copy').onclick=async()=>{const t=$('code');t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(_){}try{if(document.execCommand('copy')){toast('코드를 복사했어요');return}}catch(_){}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t.value);toast('코드를 복사했어요');return}}catch(_){}t.focus();t.select();toast('자동 복사가 제한됐어요. 선택한 코드를 직접 복사하세요.')};
+$('expand').onclick=()=>{const tall=$('preview').classList.toggle('tall');const fallback=$('preview').nextElementSibling;if(fallback?.classList.contains('basic-preview'))fallback.classList.toggle('tall',tall);$('expand').textContent=tall?'축소':'확대'};
+$('save').onclick=()=>{let c=$('code').value;if(!/<html[\s>]/i.test(c))c='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+c+'</body></html>';const url=URL.createObjectURL(new Blob([c],{type:'text/html;charset=utf-8'})),a=make('a');a.href=url;a.download='my-webapp.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('다운로드를 요청했어요')};
+$('projectGo').onclick=()=>go(13);$('jumpBtn').onclick=()=>{if(!jumpTo(FOCUS[index],true))toast('고칠 곳을 찾지 못했어요. 예제를 불러와 보세요.')};
+$('checkMission').onclick=()=>{if(index!==0)saveDraft();const code=$('code').value;let r;try{r=L[index].check(code,P(code))}catch(e){r=no('확인 중 문제가 생겼어요. 코드를 다시 실행해 보세요.')}const fb=$('missionFb');if(r.ok){const before=snapshot(),first=!state.mission[index];state.mission[index]=true;if(!state.done.includes(index))state.done.push(index);persist();fb.className='fb good';fb.textContent='✅ '+r.msg+(first?' (+20 XP)':'');updateProgress();if(first){confetti();afterGain(before)}if(index===16&&!$('certBox').firstChild)$('certBox').append(cert())}else{fb.className='fb bad';fb.textContent='🔧 '+r.msg}};
+$('selfDone').onclick=()=>{state.done=state.done.includes(index)?state.done.filter(x=>x!==index):[...state.done,index];persist();updateProgress();if(index===16){$('certBox').replaceChildren();if(state.mission[16]||state.done.length>=17)$('certBox').append(cert())}};
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);$('lessonSelect').onchange=e=>go(Number(e.target.value));
+$('teacherToggle').onclick=()=>{state.teacher=!state.teacher;document.body.classList.toggle('teacher-mode',state.teacher);$('teacherToggle').textContent=state.teacher?'학생용 보기':'강사용 보기';persist()};
+$('resetAll').onclick=()=>ask('모든 단계, 작성한 코드, XP, 배지, 체크리스트를 지울까요?',()=>{state=fresh();persist();location.reload()});
+
+/* ===== 시작 ===== */
+let elapsed=0;L.forEach((l,i)=>{const opt=make('option',String(i+1).padStart(2,'0')+' · '+l.title+' ('+l.minutes+'분)');opt.value=i;$('lessonSelect').append(opt);const tr=make('tr');[elapsed+'~'+(elapsed+l.minutes)+'분',String(i+1),l.title].forEach(v=>tr.append(make('td',v)));$('schedule').append(tr);elapsed+=l.minutes});
+const ans=make('table',undefined,'table');L.forEach((l,i)=>{const tr=make('tr');tr.append(make('td',String(i+1)),make('td',l.quiz.o[l.quiz.a]+(l.bug?' / 🐞 '+l.bug.answer:'')));ans.append(tr)});$('answers').append(ans);
+groups.forEach(g=>{const b=make('button',g[2]+' '+g[1]);b.onclick=()=>go(g[3]);$('route').append(b)});
+checks($('prep'),PREP,'prep');document.body.classList.toggle('teacher-mode',state.teacher);$('teacherToggle').textContent=state.teacher?'학생용 보기':'강사용 보기';liveUI();xrayUI();render();
+</script></body></html>
