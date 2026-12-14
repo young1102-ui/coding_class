@@ -27,7 +27,7 @@ textarea#code{display:block;width:100%;height:230px;resize:vertical;background:#
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.tech{border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 5px}.tech svg{width:60px;max-width:100%;height:60px;display:block;margin:auto}.tech b{display:block;font-size:14px}.tech span{font-size:12px;color:var(--muted)}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatches button{border:2px solid #c5d1df;min-width:42px;padding:6px 10px;font-size:13px;color:#10243a}
 .templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.templates button{text-align:left;min-height:60px;background:#f3f7ff}
-.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:3px}.tgroup{margin:14px 0 0;font-weight:800;font-size:14px;color:var(--navy)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.check-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px}.check-tools p{flex:1 0 100%;margin:0;font-weight:800}.check-tools button{flex:1;min-height:44px}.check-tools button:last-child{background:#f0f1f7}.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:3px}.tgroup{margin:14px 0 0;font-weight:800;font-size:14px;color:var(--navy)}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #1026430b}.nav .wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.nav button{padding:8px 5px;font-size:14px}.nav .count{text-align:center;font-weight:800;align-self:center}.nav .count small{display:block;font-size:11px;color:var(--muted);font-weight:500}
 #lessonSelect{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.steps button{padding:5px;min-height:42px;font-size:13px}.steps button.done{background:#dff5ec;color:#0b6758}.steps button.current{background:var(--navy);color:#fff}
@@ -82,8 +82,23 @@ textarea#code{background:#1E1E3A;border:2px solid var(--ink)}
 .pgroup{border:2px solid var(--ink);border-radius:14px;margin:10px 0;overflow:hidden}.pgroup .ph{padding:7px 12px;color:#fff;font-weight:900}.pgroup .ph small{display:block;font-size:11px;letter-spacing:.12em;opacity:.9}.pgroup ol{margin:0;padding:8px 12px 8px 14px;list-style:none}.pgroup li{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #eceef6}.pgroup li:last-child{border:0}.pgroup li i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}.pgroup li span{font-size:14px;line-height:1.5}.pgroup li b{display:block;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .layer-preview{padding:0;text-align:left}.demo .demo-msg,.demo .status{text-align:left;line-height:1.55;margin:8px 0 0}.demo .status{min-height:0}.demo .sw{min-width:0;white-space:normal}.demo .switches{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bug-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bug-toolbar button{min-height:48px;white-space:normal;line-height:1.35;font-size:14px;padding:8px 5px}.bug-action{background:#fff;border:1px solid #e6c5b5;border-radius:10px;padding:9px 11px;font-size:14px;font-weight:700;margin:8px 0;color:#733719}.bug-keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.bug-keys button{min-width:42px;min-height:42px;padding:4px 8px;font:700 17px ui-monospace,monospace;background:#fff}
+
+html{scroll-padding-bottom:16px;scroll-padding-top:12px}.nav{position:static;box-shadow:none}main{padding-bottom:24px!important}.bug-result-label{font-size:15px;font-weight:800;margin:12px 0 5px;color:#1B1B32}.bug-diagnosis{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:700;overflow-wrap:anywhere}.bug-diagnosis.bad{background:#ffe5e2;color:#922d20;border:1px solid #ecb2a7}.bug-diagnosis.good{background:#e4f7ec;color:#075c52;border:1px solid #a5dcca}.bug-diagnosis.neutral{background:#f0f3fa;color:#374151;border:1px solid #d9dcea}.bug-direct-output{all:initial;display:block;font:16px/normal system-ui,sans-serif;color:#111;overflow-wrap:anywhere}.bug-direct-output h1,.bug-direct-output h2,.bug-direct-output h3,.bug-direct-output h4,.bug-direct-output h5,.bug-direct-output h6{all:revert;display:block;font-family:inherit;color:inherit;overflow-wrap:anywhere}.bug-direct-output p{all:revert;display:block;overflow-wrap:anywhere}.bug-direct-output mark{color:#8a241a;background:#ffe3df;border-bottom:2px solid #c44536;border-radius:3px}.bug .bugframe{height:230px}.bug .basic-preview{overflow:auto;min-height:230px}.bug-diagnosis[hidden]{display:none!important}
+
+/* V14: keep the two independent progress indicators visible while scrolling. */
+#courseHeader{padding:0;overflow:visible}
+
+#headerDetails{padding:18px 18px 9px}
+#progressDock{position:sticky;top:0;z-index:4;padding:8px max(18px,calc((100% - 1100px)/2)) 10px;background:var(--ink);color:#fff;box-shadow:0 3px 10px #1b1b3220}
+.progress-top,.progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.3;font-weight:700}
+.progress-top{font-size:15px}.progress-bottom{margin-top:7px;color:#d7e4f5}#storageText{font-size:11px;font-weight:500;text-align:right}
+#headerMenu{min-height:30px;padding:3px 9px;font-size:12px;background:#2B2D4A;color:white;border:1px solid #717491;border-radius:8px;white-space:nowrap}
+#progressDock .progress{margin:4px 0 0;height:8px}#progressDock .step-progress div{background:#FFC83D}#progressDock .completion-progress{height:6px}#progressDock .completion-progress div{background:#73e0c8}
+html{scroll-padding-top:var(--header-visible,110px)}.keys{top:var(--header-visible,110px)}
+@media(max-width:799px){#headerDetails{padding:10px 14px 6px}#progressDock{padding:6px 14px 9px}.progress-top{font-size:14px}}
 </style></head><body>
-<header><div class="wrap"><div class="topline"><span class="eyebrow">MODAM · MOBILE APP DEV LAB</span><button id="teacherToggle" type="button">강사용 보기</button></div><h1>나도 앱 개발자! 🚀</h1><p>스마트폰 하나로 기획부터 발표까지 · 90분 · 17단계</p><div class="hud"><span id="level">🌱 새싹 코더</span><span id="xp">0 XP</span><span id="badgeMini">🏅 0</span></div><div class="progress" role="progressbar" aria-label="완료 진도" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><div id="bar"></div></div><div class="between small"><span id="progressText">완료 0 / 17</span><span id="storageText">이 기기에 저장</span></div></div></header>
+<header id="courseHeader"><div class="wrap" id="headerDetails"><div class="topline"><span class="eyebrow">MODAM · MOBILE APP DEV LAB</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="soundToggle" type="button" aria-pressed="true">🎉 축하음 ON</button><button id="soundPreview" type="button" title="전체 미션 완료 축하음 미리 듣기">▶ 축하음 듣기</button><button id="teacherToggle" type="button">강사용 보기</button></div></div><h1>나도 앱 개발자! 🚀</h1><p>스마트폰 하나로 기획부터 발표까지 · 90분 · 17단계</p><div class="hud"><span id="level">🌱 새싹 코더</span><span id="xp">0 XP</span><span id="badgeMini">🏅 0</span></div></div></header><div id="progressDock" class="wrap"><div class="progress-top"><span id="stepProgressText">현재 단계 1 / 17</span><button id="headerMenu" type="button" aria-controls="headerDetails" aria-expanded="true">상단 메뉴 ↑</button></div><div class="progress step-progress" role="progressbar" aria-label="현재 학습 단계" aria-valuemin="0" aria-valuemax="17" aria-valuenow="1"><div id="stepBar" style="width:5.88235%"></div></div><div class="progress-bottom"><span id="progressText">학습 완료 0 / 17</span><span id="storageText">이 기기에 저장</span></div><div id="missionTrack" class="progress completion-progress" role="progressbar" aria-label="완료 진도" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><div id="bar"></div></div></div>
 <main><nav class="route" id="route" aria-label="학습 과정"></nav><select id="lessonSelect" aria-label="학습 단계 선택"></select><details class="panel" style="padding:12px 15px"><summary>전체 단계 · 내 배지 보기</summary><div class="steps" id="steps"></div><div class="badges" id="badges"></div></details>
 <section class="panel" id="lesson"><div class="between"><span class="tag" id="label"></span><span class="small" id="time"></span></div><div class="role" id="role"></div><h2 id="title"></h2><p id="learn"></p><div class="analogy" id="analogyBox"><b>🔑 쉽게 말하면</b><p id="analogy"></p></div><div class="anatomy-wrap" id="anatomyBox"><b>🔬 코드 해부</b><div class="anatomy" id="anatomy"></div></div><div class="task"><strong>오늘의 실습</strong><p id="task" style="margin:5px 0 0"></p></div><div id="special"></div><div id="teacherNote" class="teacher-only teacherbox"></div></section>
 
@@ -280,7 +295,7 @@ quiz:{q:'닫는 태그를 올바르게 쓴 것은?',o:['<h1>','</h1>','<h1/>'],a
 check:(c,d)=>d.querySelector('h6')&&/<\/h6>/i.test(c)?ok('h6는 가장 작은 제목! 숫자가 커질수록 덜 중요한 제목이 돼요.'):no('<h1>과 </h1>의 숫자 1을 둘 다 6으로 바꿔 보세요.'),
 bug:{desc:'제목 뒤에 이상한 글자가 화면에 보여요. 태그가 고장 났어요!',code:`<h1>나의 첫 앱/h1>
 <h2>나는 앱 개발자</h2>`,hint:'첫 줄의 닫는 태그를 보세요. 닫는 태그는 어떤 기호로 시작하나요?',answer:'/h1> → </h1> (< 빠짐)',
-check:(c,d)=>!d.body.textContent.includes('/h1>')&&/<\/h1>/i.test(c)?ok('닫는 태그 수리 완료!'):no('아직 화면에 "/h1>"이 보여요. 닫는 태그 앞에 빠진 기호를 넣어 보세요.')},
+check:(c,d)=>!!d.querySelector('h1')&&!!d.querySelector('h2')&&!d.body.textContent.includes('/h1>')&&/<\/h1>/i.test(c)?ok('닫는 태그 수리 완료!'):no('아직 화면에 "/h1>"이 보여요. 닫는 태그 앞에 빠진 기호를 넣어 보세요.')},
 teacher:'구조 보기(X-ray)를 켜서 h1, h2, h3 이름표를 직접 보여 주기. 태그 = 이름표 비유 강조.'},
 
 {title:'설명과 이모지 넣기',minutes:4,group:'HTML',
@@ -342,15 +357,15 @@ code:C8,snips:['background: |;','text-align: center;'],colors:['lavender','light
 quiz:{q:'CSS 규칙 body { background: pink; } 에서 body는?',o:['꾸밀 대상을 고르는 선택자','배경색 값','JavaScript 함수'],a:0,e:'선택자는 "누구를 꾸밀까?"를 정해요. body는 화면 전체!'},
 check:(c,d)=>{const m=CSSOF(d).match(/body\s*\{[^}]*?background\s*:\s*([^;}\n]+)/i);if(!m)return no('body { background: 색; } 규칙을 확인하세요.');const v=m[1].trim();if(!CSS.supports('background',v))return no('사용할 수 있는 배경색을 입력하세요.');if(v.toLowerCase()==='lightblue')return no('lightblue를 다른 색으로 바꿔 보세요.');return ok('배경색 '+v+' 적용! 앱 분위기가 확 바뀌었죠?')},
 bug:{desc:'제목이 보라색이어야 하는데 검은색이에요. CSS 어딘가가 고장 났어요!',code:`<style>
-body {
-  background: pink;
+body { background: pink; }
+p {
   text-align: center;
 
 h1 { color: purple; }
 </style>
 <h1>🎨 디자인 앱</h1>
-<p>제목이 보라색이면 성공!</p>`,hint:'여는 중괄호 { 의 개수와 닫는 중괄호 } 의 개수를 세어 보세요.',answer:'body 규칙 끝에 } 추가',
-check:(c,d)=>{const s=CSSOF(d);return (s.split('{').length===s.split('}').length)&&/h1\s*\{[^}]*color\s*:\s*purple/i.test(s)?ok('중괄호 짝 맞추기 성공!'):no('중괄호 짝이 아직 안 맞아요. body 규칙은 어디서 끝나야 할까요?')}},
+<p>제목이 보라색이면 성공!</p>`,hint:'여는 중괄호 { 의 개수와 닫는 중괄호 } 의 개수를 세어 보세요.',answer:'p 규칙 끝에 } 추가',
+check:(c,d)=>{const s=CSSOF(d);return (s.split('{').length===s.split('}').length)&&/h1\s*\{[^}]*color\s*:\s*purple/i.test(s)?ok('중괄호 짝 맞추기 성공!'):no('중괄호 짝이 아직 안 맞아요. p 규칙은 어디서 끝나야 할까요?')}},
 teacher:'인라인 style(한 개)과 style 태그(여러 개)의 차이. 구조 보기로 body가 화면 전체임을 확인.'},
 
 {title:'버튼을 앱처럼 꾸미기',minutes:5,group:'CSS',
@@ -458,7 +473,7 @@ hint:'무작위 결과는 중복될 수 있어요. 여러 번 눌러 확인하�
 code:null,useProject:true,
 quiz:{q:'앱의 오류(버그)를 찾아 고치는 일을 뭐라고 할까요?',o:['디자인','디버깅','다운로드'],a:1,e:'오류는 실패가 아니라 앱을 더 좋게 만드는 단서예요!'},
 check:()=>state.tests.length>=TESTS.length?ok('테스트 통과! 사용자 관점까지 갖춘 진짜 개발자예요 🔍'):no('체크리스트 '+state.tests.length+' / '+TESTS.length+' 확인. 모든 항목을 확인하세요.'),
-teacher:'짝을 지어 7개 항목 확인. 친구 앱에서 버그를 찾아 주면 칭찬 — 오류를 실패가 아닌 디버깅으로 설명.'},
+teacher:'짝을 지어 11개 항목 확인. 친구 앱에서 버그를 찾아 주면 칭찬 — 오류를 실패가 아닌 디버깅으로 설명.'},
 
 {title:'발표하고 개발자 되기',minutes:5,group:'TEST',
 learn:'오늘 만든 것은 인터넷 브라우저에서 바로 실행되는 웹앱이에요. 앱스토어에서 설치하는 앱(네이티브 앱)과 만드는 방법은 다르지만, 기획 → 개발 → 테스트 → 발표라는 과정은 똑같아요!',
@@ -475,7 +490,7 @@ teacher:'2~3명 발표. 웹앱과 네이티브 앱 차이 정리. 인증서 화�
 /* ===== 상태 ===== */
 if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i])}}
 const $=id=>document.getElementById(id),key='modam-coding-v2';
-const fresh=()=>({step:0,done:[],drafts:{},project:null,tests:[],prep:[],teacher:false,quiz:{},quizTry:{},mission:{},bugs:{},bugDraft:{},idea:{},match:{},nick:'',live:true,xray:false,seenBadges:[]});
+const fresh=()=>({step:0,done:[],drafts:{},project:null,tests:[],prep:[],teacher:false,quiz:{},quizTry:{},mission:{},bugs:{},bugDraft:{},idea:{},match:{},nick:'',live:true,xray:false,seenBadges:[],sound:true});
 let state=fresh();
 try{const s=JSON.parse(localStorage.getItem(key));if(s&&typeof s==='object')state=Object.assign(state,s)}catch(e){}
 state.step=Math.max(0,Math.min(16,Number(state.step)||0));
@@ -485,6 +500,39 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(state));$('storag
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2600)}
 function make(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
 function ask(msg,yes){$('modalMsg').textContent=msg;$('modal').hidden=false;$('modalYes').onclick=()=>{$('modal').hidden=true;yes()};$('modalNo').onclick=()=>{$('modal').hidden=true};$('modalYes').focus()}
+// Original, quiet celebratory fanfares. No external audio or network.
+let missionAudio, celebrationBus;
+function soundUI(){const on=state.sound!==false;const b=$('soundToggle');b.textContent=on?'🎉 축하음 ON':'🔕 축하음 OFF';b.setAttribute('aria-pressed',String(on));$('soundPreview').disabled=!on;if(!on&&celebrationBus&&missionAudio){celebrationBus.gain.setTargetAtTime(0,missionAudio.currentTime,0.015)}}
+function playMissionSound(all=false){
+  if(state.sound===false)return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    if(!missionAudio||missionAudio.state==='closed')missionAudio=new Audio();
+    const ctx=missionAudio;
+    const play=()=>{
+      if(state.sound===false)return;
+      if(celebrationBus)celebrationBus.gain.setTargetAtTime(0,ctx.currentTime,0.015);
+      const bus=ctx.createGain();celebrationBus=bus;bus.gain.value=0.24;bus.connect(ctx.destination);
+      const start=ctx.currentTime+0.025;
+      const note=(m,offset,duration,volume,type='triangle')=>{
+        const t=start+offset,osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.type=type;osc.frequency.value=440*Math.pow(2,(m-69)/12);
+        gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+0.015);
+        gain.gain.exponentialRampToValueAtTime(volume*0.55,t+duration*0.55);
+        gain.gain.exponentialRampToValueAtTime(0.0001,t+duration);
+        osc.connect(gain);gain.connect(bus);osc.onended=()=>{osc.disconnect();gain.disconnect()};osc.start(t);osc.stop(t+duration+0.01);
+      };
+      // Bouncy ascending melody and a bright resolving major chord, like a game clear.
+      const melody=all?[[72,0,.16],[76,.15,.16],[79,.30,.16],[84,.45,.24],[83,.69,.16],[86,.84,.16],[88,.99,.20],[84,1.19,.58]]:[[72,0,.14],[76,.12,.15],[79,.24,.16],[84,.37,.38]];
+      melody.forEach(([m,t,d])=>{note(m,t,d,.11);note(m+12,t,d*.8,.025,'sine')});
+      const chord=(notes,t,d)=>notes.forEach(m=>note(m,t,d,.035,'sine'));
+      chord([60,64,67],0,.32);
+      if(all){chord([65,69,72],.45,.24);chord([67,71,74],.69,.48);chord([60,64,67,72],1.19,.58)}else chord([60,64,67,72],.37,.38);
+      setTimeout(()=>{try{bus.disconnect()}catch(e){}if(celebrationBus===bus)celebrationBus=null},all?2050:1000);
+    };
+    if(ctx.state!=='running')ctx.resume().then(play).catch(()=>{});else play();
+  }catch(e){/* Audio restrictions must never interrupt the lesson. */}
+}
 function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const em=['🎉','✨','⭐','💙','🟦','🟩','🎈'];for(let i=0;i<26;i++){const s=make('span',em[i%em.length]);s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*.35)+'s';s.style.fontSize=(16+Math.random()*18)+'px';$('fx').append(s);setTimeout(()=>s.remove(),2300)}}
 
 const groups=[['START','기획','🧭',0,'기획자','"누구를 위해, 무엇을 만들까?"를 고민해요'],['HTML','HTML 뼈대','🧱',2,'건축가','화면에 "무엇이" 있을지 뼈대를 세워요'],['CSS','CSS 디자인','🎨',7,'디자이너','"어떻게 보일까?"를 결정해요'],['JS','JS 기능','⚡',10,'프로그래머','"누르면 무슨 일이?"를 만들어요'],['BUILD','앱 제작','🚀',13,'개발자','세 기술을 합쳐 진짜 앱을 완성해요'],['TEST','테스트·발표','🔍',15,'테스터 & 발표자','사용자의 눈으로 확인하고 세상에 소개해요']];
@@ -528,7 +576,8 @@ function basicPreview(frame,code,xray){
     if(e.tagName==='INPUT'&&!['text','number','checkbox','radio','search','email','tel','date','time','range','button','password'].includes((e.getAttribute('type')||'text').toLowerCase()))return false;
   }
   const host=document.createElement('div');host.className=frame.className+' basic-preview';host.style.cssText='padding:8px;overflow:auto;background:white;color:#111';
-  const root=host.attachShadow({mode:'open'}),content=document.createElement('div');content.style.cssText='font:16px system-ui,sans-serif;color:#111;overflow-wrap:anywhere';
+  const plainBug=frame.classList.contains('bugframe')&&Array.from(tpl.content.querySelectorAll('*')).every(e=>/^(H[1-6]|P|DIV|SPAN|B|STRONG|I|EM|BR)$/.test(e.tagName)&&e.attributes.length===0);
+  const root=plainBug?host:host.attachShadow({mode:'open'}),content=document.createElement('div');if(plainBug)content.className='bug-direct-output';content.style.cssText='font:16px system-ui,sans-serif;color:#111;overflow-wrap:anywhere';
   const style=document.createElement('style');style.textContent='input,button{font-size:16px;max-width:100%;box-sizing:border-box}'+(xray?'[data-x]{outline:2px dashed #e5532f;outline-offset:1px}[data-x]::before{content:attr(data-x);display:inline-block;font:700 10px monospace;color:white;background:#e5532f;padding:2px 4px;margin-right:4px}':'');root.append(style);
   function add(n,d){if(n.nodeType===3){d.append(document.createTextNode(n.textContent));return}if(n.nodeType!==1)return;const e=document.createElement(n.tagName.toLowerCase());for(const a of n.attributes)e.setAttribute(a.name,a.value);if(xray)e.setAttribute('data-x',n.tagName.toLowerCase());for(const child of n.childNodes)add(child,e);d.append(e)}
   for(const n of tpl.content.childNodes)add(n,content);root.append(content);frame.after(host);frame.hidden=true;return true;
@@ -543,11 +592,11 @@ function runIn(frame,code,statusEl,xray){
   if(frame.nextElementSibling?.classList.contains('basic-preview'))frame.nextElementSibling.remove();
   // For simple HTML-only practice, show a direct preview immediately.
   if(basicPreview(frame,code,xray)){
-    activeRuns.delete(frame);frame.removeAttribute('src');frame.removeAttribute('srcdoc');
-    statusEl.className='status';statusEl.textContent=code.trim()?'HTML 실행 완료! 결과를 확인하세요.':'코드가 비어 있어요. 코드를 입력해 보세요.';if(!code.trim())previewNotice(frame,'왼쪽 편집기에 코드를 입력하면 실행 결과가 여기에 나타나요.');
+    activeRuns.delete(frame);frame.style.visibility='visible';frame.removeAttribute('src');frame.removeAttribute('srcdoc');
+    statusEl.className='status';statusEl.textContent=code.trim()?'HTML 화면 표시 완료 · 문법 오류가 있어도 표시될 수 있어요.':'코드가 비어 있어요. 코드를 입력해 보세요.';if(!code.trim())previewNotice(frame,'왼쪽 편집기에 코드를 입력하면 실행 결과가 여기에 나타나요.');
     return;
   }
-  frame.hidden=false;
+  frame.hidden=false;frame.style.visibility='hidden';
   const t=Math.random().toString(36).slice(2),doc=buildDoc(code,t,xray);
   const r={frame,statusEl,token:t,timer:null,ready:false,error:false};activeRuns.set(frame,r);tokens[t]=r;
   statusEl.className='status';statusEl.textContent='실행 결과를 확인하는 중…';
@@ -557,7 +606,7 @@ function runIn(frame,code,statusEl,xray){
 }
 function run(){clearTimeout(liveTimer);runIn($('preview'),$('code').value,$('status'),state.xray);if(index===13){const old=$('special').querySelector('.codemap');if(old){const next=codeMap($('code').value);next.open=old.open;old.replaceWith(next)}}}
 function explainErr(m){m=String(m);if(/null/i.test(m))return 'getElementById가 이름표를 못 찾았어요(null). HTML의 id와 철자가 똑같은지 확인하세요.';if(/not defined|Can't find variable/i.test(m))return '이름을 찾을 수 없어요. 함수 이름 철자를 확인하거나, script 안에 다른 문법 오류가 없는지 보세요.';if(/Unexpected end|missing \}/i.test(m))return '닫는 괄호 } 또는 ) 가 빠진 것 같아요.';if(/Unexpected|Invalid|missing|expected/i.test(m))return '문법 오류예요. 쉼표, 따옴표, 괄호의 짝을 확인하세요.';return '따옴표와 괄호의 짝을 확인하세요.'}
-window.addEventListener('message',e=>{const d=e.data;if(!d||!d.lab||!tokens[d.lab])return;const r=tokens[d.lab],{frame,statusEl}=r;if(e.source!==frame.contentWindow||activeRuns.get(frame)!==r)return;if(d.ready===true){r.ready=true;clearTimeout(r.timer);if(!r.error){statusEl.className='status';statusEl.textContent='실행 완료! 결과 화면을 확인하세요.'}return}if(typeof d.message!=='string')return;r.error=true;statusEl.className='status error';statusEl.textContent='🐞 오류: '+String(d.message).slice(0,200)+' → '+explainErr(d.message)});
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.lab||!tokens[d.lab])return;const r=tokens[d.lab],{frame,statusEl}=r;if(e.source!==frame.contentWindow||activeRuns.get(frame)!==r)return;if(d.ready===true){r.ready=true;frame.style.visibility='visible';clearTimeout(r.timer);if(!r.error){statusEl.className='status';statusEl.textContent='실행 완료! 결과 화면을 확인하세요.'}return}if(typeof d.message!=='string')return;r.error=true;statusEl.className='status error';statusEl.textContent='🐞 오류: '+String(d.message).slice(0,200)+' → '+explainErr(d.message)});
 
 
 /* ===== v6 도우미 ===== */
@@ -582,8 +631,37 @@ function promises(){const d=make('details',undefined,'promise');d.open=true;d.ap
 ['SAFE','안전하게 공개해요','#12B886',[['06','안전한 개발 환경을 써요','모르는 파일 설치·결제 금지, 카메라·위치 권한은 신중하게.'],['07','공개 전 한 번 더 확인해요','배포 전에 선생님·보호자와 함께 살펴봐요.']]]].forEach(([en,ko,col,list])=>{const g=make('div',undefined,'pgroup'),h=make('div',undefined,'ph');h.style.background=col;h.append(make('small',en),document.createTextNode(ko));const ol=make('ol');list.forEach(([n,t,b])=>{const li=make('li'),i=make('i',n);i.style.background=col;const sp=make('span');sp.append(make('b',t),document.createTextNode(b));li.append(i,sp);ol.append(li)});g.append(h,ol);d.append(g)});
 d.append(make('p','좋은 개발자는 사람을 생각하며 만드는 사람이에요. 나의 아이디어 + AI 기술 + 책임감!','small'));return d}
 /* ===== 화면 그리기 ===== */
-function updateProgress(){const n=state.done.length;$('bar').style.width=(n/17*100)+'%';$('progressText').textContent='완료 '+n+' / 17';document.querySelector('.progress').setAttribute('aria-valuenow',n);$('selfDone').textContent=state.mission[index]?'':state.done.includes(index)?'완료 표시 취소':'검사 없이 스스로 완료로 표시';$('selfDone').hidden=!!state.mission[index];$('steps').replaceChildren();L.forEach((l,i)=>{const b=make('button',(i+1)+(state.done.includes(i)?' ✓':''));b.className=(state.done.includes(i)?'done ':'')+(i===index?'current':'');b.title=l.title;b.onclick=()=>go(i);$('steps').append(b)});$('navCount').replaceChildren(document.createTextNode('STEP '+String(index+1).padStart(2,'0')+' / 17'),make('small',groups.find(g=>g[0]===L[index].group)[1]));$('prev').disabled=index===0;$('next').disabled=index===16;updateHud()}
-function checks(target,items,field){target.replaceChildren();const cap=make('p',state[field].length+' / '+items.length+' 완료','small');target.append(cap);let last='';items.forEach((it,i)=>{const grp=Array.isArray(it)?it[0]:'',txt=Array.isArray(it)?it[1]:it;if(grp&&grp!==last){target.append(make('p',grp,'tgroup'));last=grp}const lab=make('label',undefined,'check'),c=make('input');c.type='checkbox';c.checked=state[field].includes(i);c.onchange=()=>{state[field]=c.checked?[...new Set([...state[field],i])]:state[field].filter(x=>x!==i);cap.textContent=state[field].length+' / '+items.length+' 완료';persist()};lab.append(c,make('span',txt));target.append(lab)})}
+function updateProgress(){const total=L.length,n=new Set(state.done.filter(i=>Number.isInteger(i)&&i>=0&&i<total)).size,step=index+1;$('bar').style.width=(n/total*100)+'%';$('progressText').textContent='학습 완료 '+n+' / '+total;$('missionTrack').setAttribute('aria-valuenow',n);$('stepBar').style.width=(step/total*100)+'%';$('stepProgressText').textContent='현재 단계 '+step+' / '+total;document.querySelector('.step-progress').setAttribute('aria-valuenow',step);$('selfDone').textContent=state.mission[index]?'':state.done.includes(index)?'완료 표시 취소':'검사 없이 스스로 완료로 표시';$('selfDone').hidden=!!state.mission[index];$('steps').replaceChildren();L.forEach((l,i)=>{const b=make('button',(i+1)+(state.done.includes(i)?' ✓':''));b.className=(state.done.includes(i)?'done ':'')+(i===index?'current':'');b.title=l.title;b.onclick=()=>go(i);$('steps').append(b)});$('navCount').replaceChildren(document.createTextNode('STEP '+String(index+1).padStart(2,'0')+' / 17'),make('small',groups.find(g=>g[0]===L[index].group)[1]));$('prev').disabled=index===0;$('next').disabled=index===16;updateHud()}
+function checks(target,items,field){
+  target.replaceChildren();
+  state[field]=Array.isArray(state[field])?[...new Set(state[field].filter(i=>Number.isInteger(i)&&i>=0&&i<items.length))]:[];
+  const tools=make('div',undefined,'check-tools');
+  const cap=make('p','','small');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
+  const all=make('button','전체 선택'),none=make('button','전체 해제');
+  all.type=none.type='button';
+  tools.append(cap,all,none);target.append(tools);
+  const inputs=[];
+  function sync(){
+    inputs.forEach((c,i)=>c.checked=state[field].includes(i));
+    cap.textContent=state[field].length+' / '+items.length+' 완료';
+    if(field==='tests'&&index===15&&state.mission[15]){
+      const fb=$('missionFb');
+      fb.className=state.tests.length===items.length?'fb good':'fb';
+      fb.textContent=state.tests.length===items.length?'✅ 모든 항목을 확인했어요. (기존 XP 유지)':'다시 점검 중 · '+state.tests.length+' / '+items.length+' 확인 (기존 XP 유지)';
+    }
+  }
+  function update(values){state[field]=values;sync();persist()}
+  all.onclick=()=>update(items.map((_,i)=>i));
+  none.onclick=()=>update([]);
+  let last='';items.forEach((it,i)=>{
+    const grp=Array.isArray(it)?it[0]:'',txt=Array.isArray(it)?it[1]:it;
+    if(grp&&grp!==last){target.append(make('p',grp,'tgroup'));last=grp}
+    const lab=make('label',undefined,'check'),c=make('input');c.type='checkbox';inputs.push(c);
+    c.onchange=()=>update(inputs.map((el,j)=>el.checked?j:-1).filter(j=>j>=0));
+    lab.append(c,make('span',txt));target.append(lab);
+  });
+  sync();
+}
 function techCards(){const grid=make('div',undefined,'three'),ns='http://www.w3.org/2000/svg';[['HTML','뼈대 · 벽과 기둥','#c45818'],['CSS','디자인 · 인테리어','#2458bd'],['JavaScript','기능 · 전기와 스위치','#08786e']].forEach(([name,role,col],i)=>{const c=make('div',undefined,'tech'),svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 80 80');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',i===0?'M10 35L40 10L70 35M18 30V70H62V30M33 70V47H47V70':i===1?'M10 35L40 10L70 35M18 30V70H62V30M28 42H36V52H28ZM44 42H52V52H44Z':'M42 7L18 43H37L31 73L64 32H44Z');p.setAttribute('stroke',col);p.setAttribute('stroke-width','4');p.setAttribute('stroke-linejoin','round');p.setAttribute('fill',i===2?'#d8f1eb':i===1?'#dce8ff':'none');svg.append(p);c.append(svg,make('b',name),make('span',role));grid.append(c)});return grid}
 function layerDemo(){
   // This trusted, fixed teaching example runs directly in an isolated shadow tree.
@@ -642,12 +720,75 @@ if(index===1){const loop=make('div',undefined,'loop');['✍️ 쓰기','▶ 실�
 if(index===14){if(state.idea.name){const b=make('button','🧭 내 아이디어 카드로 제목 바꾸기: 「'+state.idea.name+'」','primary');b.style.width='100%';b.onclick=()=>{const c=$('code').value.replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+esc(state.idea.name)+'</h1>').replace(/<p>버튼을 눌러[\s\S]*?<\/p>/,'<p>'+esc(state.idea.what||'버튼을 눌러 보세요!')+'</p>');setCode(c);toast('아이디어 카드를 적용했어요. 이제 목록을 바꿔 보세요!')};s.append(b)}const grid=make('div',undefined,'templates');templateData.forEach(t=>{const b=make('button',t[0]);b.onclick=()=>ask('「'+t[0]+'」 템플릿으로 현재 프로젝트를 바꿀까요?',()=>{const c=C13.replace('🎲 오늘의 랜덤 미션',t[0]).replace('버튼을 눌러 미션을 확인하세요!',t[1]).replace('>미션 뽑기<','>'+t[2]+'<').split('어떤 미션이 나올까요?').join('어떤 결과가 나올까요?').split('lavender').join(t[3]).replace(/var missions = \[[\s\S]*?\];/,'var missions = '+JSON.stringify(t[4],null,2)+';');setCode(c);toast('템플릿을 적용했어요. 내용을 나만의 것으로 바꿔 보세요!')});grid.append(b)});s.append(make('h3','📦 앱 템플릿 고르기'),grid)}
 if(index===15){const c=make('div');checks(c,TESTS,'tests');mx.append(make('h3','🔍 네 가지 관점 테스트'),c)}
 if(index===16){const tb=make('table',undefined,'table');tb.innerHTML='<thead><tr><th></th><th>🌐 웹앱 (오늘 만든 것)</th><th>📱 네이티브 앱</th></tr></thead><tbody><tr><td>실행</td><td>브라우저에서 바로</td><td>앱스토어에서 설치</td></tr><tr><td>언어</td><td>HTML·CSS·JavaScript</td><td>Swift, Kotlin 등</td></tr><tr><td>공통점</td><td colspan="2">기획 → 개발 → 테스트 → 발표</td></tr></tbody>';s.append(tb,speech());mx.append(matchGame());if(state.mission[16]||state.done.length>=17)$('certBox').append(cert())}}
-function renderQuiz(){const q=L[index].quiz,box=$('quizOpts'),fb=$('quizFb');$('quizQ').textContent=q.q;box.replaceChildren();fb.textContent='';fb.className='fb';const solved=state.quiz[index]>0;q.o.forEach((t,i)=>{const b=make('button',t);b.type='button';if(solved&&i===q.a)b.className='right';b.onclick=()=>{if(state.quiz[index]>0)return;if(i===q.a){const before=snapshot();state.quiz[index]=(state.quizTry[index]||0)===0?10:5;b.className='right';fb.className='fb good';fb.textContent='⭕ 정답! +'+state.quiz[index]+' XP · '+q.e;persist();afterGain(before)}else{state.quizTry[index]=(state.quizTry[index]||0)+1;b.className='wrong';b.disabled=true;fb.className='fb bad';fb.textContent='❌ 아쉬워요! 위의 "쉽게 말하면"을 다시 읽고 골라 보세요.';persist()}};box.append(b)});if(solved){fb.className='fb good';fb.textContent='⭕ 해결 완료 · '+q.e}}
-function renderBug(){const box=$('bugBox');box.replaceChildren();const bug=L[index].bug;if(!bug)return;const w=make('div',undefined,'bug'),head=make('div',undefined,'between');const badge=make('span',state.bugs[index]?'✅ 해결 완료':'+15 XP','small');head.append(make('b','🐞 보너스: 버그 헌터'),badge);const ta=make('textarea','','bugcode');ta.spellcheck=false;['autocapitalize','autocorrect','autocomplete'].forEach(a=>ta.setAttribute(a,'off'));ta.setAttribute('wrap','off');ta.setAttribute('aria-label','버그가 있는 코드');ta.value=state.bugDraft[index]??bug.code;ta.oninput=()=>{state.bugDraft[index]=ta.value;persist()};ta.onfocus=()=>{lastFocus=ta};const fr=make('iframe');fr.className='previewframe bugframe';fr.setAttribute('sandbox','allow-scripts');fr.title='버그 코드 실행 결과';const st=make('div','','status'),fb=make('p','','fb'),row=make('div',undefined,'toolbar');const bRun=make('button','▶ 실행해 보기'),bChk=make('button','🔍 고쳤어요! 검사','primary'),bRe=make('button','처음 버그로');bRun.onclick=()=>runIn(fr,ta.value,st);bChk.onclick=()=>{runIn(fr,ta.value,st);const r=bug.check(ta.value,P(ta.value));if(r.ok){const before=snapshot(),first=!state.bugs[index];state.bugs[index]=true;persist();fb.className='fb good';fb.textContent='🐞➡️✅ '+r.msg+(first?' (+15 XP)':'');badge.textContent='✅ 해결 완료';if(first){confetti();afterGain(before)}}else{fb.className='fb bad';fb.textContent='🔧 '+r.msg}};bRe.onclick=()=>{ta.value=bug.code;state.bugDraft[index]=bug.code;persist();runIn(fr,ta.value,st)};const hint=make('details',undefined,'hint');hint.append(make('summary','버그 힌트'),make('p',bug.hint));row.append(bRun,bChk,bRe);w.append(head,make('p',bug.desc,'small'),ta,row,fb,st,fr,hint);box.append(w);runIn(fr,ta.value,st)}
+function renderQuiz(){
+  const step=index,q=L[step].quiz,box=$('quizOpts'),fb=$('quizFb');
+  $('quizQ').textContent=q.q;box.replaceChildren();fb.textContent='';fb.className='fb';
+  const solved=state.quiz[step]>0;
+  q.o.forEach((t,i)=>{
+    const b=make('button',t);b.type='button';
+    b.setAttribute('aria-pressed',String(solved&&i===q.a));
+    if(solved&&i===q.a)b.className='right';
+    b.onclick=()=>{
+      box.querySelectorAll('button').forEach(opt=>{opt.classList.remove('right','wrong');opt.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      const alreadySolved=state.quiz[step]>0;
+      if(i===q.a){
+        b.classList.add('right');fb.className='fb good';
+        if(!alreadySolved){
+          const before=snapshot();state.quiz[step]=(state.quizTry[step]||0)===0?10:5;
+          fb.textContent='⭕ 정답! +'+state.quiz[step]+' XP · '+q.e;persist();afterGain(before);
+        }else{fb.textContent='⭕ 정답! · '+q.e+' (XP는 이미 받았어요.)'}
+      }else{
+        b.classList.add('wrong');fb.className='fb bad';
+        fb.textContent='❌ 아쉬워요! 다시 선택해 보세요.';
+        if(!alreadySolved){state.quizTry[step]=(state.quizTry[step]||0)+1;persist()}
+      }
+    };box.append(b);
+  });
+  if(solved){fb.className='fb good';fb.textContent='⭕ 해결 완료 · '+q.e+' 다시 선택해 복습할 수 있어요.'}
+}
+function renderBug(){
+  const box=$('bugBox');const previous=box.querySelector('iframe');if(previous){const r=activeRuns.get(previous);if(r){clearTimeout(r.timer);delete tokens[r.token];activeRuns.delete(previous)}}box.replaceChildren();const step=index,bug=L[step].bug;if(!bug)return;
+  const w=make('div',undefined,'bug'),head=make('div',undefined,'between');
+  const badge=make('span',state.bugs[step]?'✅ 해결 완료':'+15 XP','small');head.append(make('b','🐞 보너스: 버그 헌터'),badge);
+  const ta=make('textarea','','bugcode');ta.spellcheck=false;['autocapitalize','autocorrect','autocomplete'].forEach(a=>ta.setAttribute(a,'off'));ta.setAttribute('wrap','off');ta.setAttribute('aria-label','버그가 있는 코드');ta.value=state.bugDraft[step]??bug.code;if(step===8&&ta.value==='<style>\nbody {\n  background: pink;\n  text-align: center;\n\nh1 { color: purple; }\n</style>\n<h1>🎨 디자인 앱</h1>\n<p>제목이 보라색이면 성공!</p>'){ta.value=bug.code;state.bugDraft[step]=bug.code;persist()}
+  const fr=make('iframe');fr.className='previewframe bugframe';fr.setAttribute('sandbox','allow-scripts');fr.title='버그 코드 실행 결과';
+  const st=make('div','','status'),fb=make('p','','fb'),action=make('p','코드를 고치고 실행하거나 검사해 보세요.','bug-action'),diagnosis=make('p','','bug-diagnosis neutral'),resultLabel=make('p','📱 실제 실행 결과','bug-result-label');diagnosis.hidden=true;
+  [st,fb,action,diagnosis].forEach(el=>{el.setAttribute('role','status');el.setAttribute('aria-live','polite')});
+  const row=make('div',undefined,'toolbar bug-toolbar'),keys=make('div',undefined,'bug-keys');
+  const bRun=make('button','▶ 실행해 보기'),bChk=make('button','🔍 고쳤어요! 검사','primary'),bRe=make('button','↶ 처음 버그로');
+  [bRun,bChk,bRe].forEach(el=>el.type='button');let runs=0;
+  function clearFeedback(){fb.textContent='';fb.className='fb'}
+  function revealResult(){if(window.innerWidth<800){setHeaderCompact(true);resultLabel.scrollIntoView({block:'center',behavior:'instant'});scrollAnchor=Math.max(0,window.scrollY)}}
+  function runBug(){try{
+    runIn(fr,ta.value,st);
+    const parsed=P(ta.value),raw=ta.value;let r=bug.check(raw,parsed);
+    diagnosis.hidden=false;diagnosis.className='bug-diagnosis '+(r.ok?'good':'bad');
+    if(!raw.trim()){diagnosis.className='bug-diagnosis neutral';diagnosis.textContent='코드가 비어 있어요. 처음 버그로 버튼을 눌러 다시 시작해 보세요.';return true}
+    if(step===3){
+      const broken=parsed.body.textContent.includes('/h1>');
+      diagnosis.textContent=r.ok?'✅ 코드 검사: 닫는 태그가 올바릅니다. 아래 제목을 확인하세요.':broken?'🐞 HTML 오류 발견: 제목에 /h1> 문자가 그대로 표시됩니다. 아래 실행 결과를 확인하세요.':'🐞 HTML 검사: 제목의 여는 태그와 닫는 태그를 확인하세요.';
+      const output=fr.nextElementSibling?.querySelector('.bug-direct-output');
+      if(broken&&output){const walker=document.createTreeWalker(output,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){const pos=n.data.indexOf('/h1>');if(pos>=0){const tail=n.splitText(pos),rest=tail.splitText(4),mark=make('mark',tail.data);tail.replaceWith(mark);break}}}
+    }else if(step===8){diagnosis.textContent=r.ok?'✅ CSS 검사: 중괄호 짝이 맞아요. 제목이 보라색으로 표시되는지 확인하세요.':'🐞 CSS 오류 발견: 중괄호가 맞지 않아요. 제목 색상이 적용되지 않는지 확인하세요.'}
+    else if(step===11){diagnosis.className='bug-diagnosis '+(r.ok?'good':'bad');diagnosis.textContent=(r.ok?'✅ ID 검사 통과. ':'🐞 ID 이름 불일치 또는 코드 누락. ')+'아래 앱의 미션 확인 버튼을 직접 눌러 실제 동작을 확인하세요.'}
+    else if(step===13){diagnosis.textContent=r.ok?'✅ 배열 검사 통과. 아래 뽑기 버튼을 눌러 결과가 바뀌는지 확인하세요.':'🐞 배열 문법 오류: 항목 사이 구분 기호를 확인하세요. 아래 앱의 뽑기 버튼도 테스트해 보세요.'}
+    return true
+  }catch(e){st.className='status error';st.textContent='미리보기 또는 코드 검사 오류 · 코드를 다시 확인해 주세요.';diagnosis.hidden=true;return false}}
+  ta.oninput=()=>{state.bugDraft[step]=ta.value;clearFeedback();diagnosis.hidden=true;action.textContent='✏️ 코드 수정됨 · 실행하거나 검사해 보세요.';persist()};
+  ta.onfocus=()=>{lastFocus=ta};
+  ['<','>','/','{','}',',',';','"',"'"].forEach(symbol=>{const key=make('button',symbol);key.type='button';key.setAttribute('aria-label',symbol+' 버그 코드에 입력');onTap(key,()=>{lastFocus=ta;insert(symbol)});keys.append(key)});
+  bRun.onclick=()=>{clearFeedback();runs++;state.bugDraft[step]=ta.value;persist();action.textContent='▶ 실행 요청 '+runs+'회 · 아래 결과를 확인하세요.';if(!runBug())action.textContent='⚠️ 실행 중 문제가 생겼어요. 코드를 확인해 주세요.';revealResult()};
+  bChk.onclick=()=>{state.bugDraft[step]=ta.value;persist();runBug();let r;try{r=bug.check(ta.value,P(ta.value))}catch(e){r=no('검사 중 문제가 생겼어요. 코드의 기호와 철자를 확인해 주세요.')}
+    action.textContent='🔍 검사 완료 · 아래 안내를 확인하세요.';
+    if(r.ok){const before=snapshot(),first=!state.bugs[step];state.bugs[step]=true;persist();fb.className='fb good';fb.textContent='🐞➡️✅ '+r.msg+(first?' (+15 XP)':' (기존 XP 유지)');badge.textContent='✅ 해결 완료';if(first){confetti();afterGain(before)}}else{fb.className='fb bad';fb.textContent='🔧 '+r.msg}};
+  bRe.onclick=()=>{ta.value=bug.code;state.bugDraft[step]=bug.code;persist();clearFeedback();runs=0;action.textContent='↶ 처음 버그 코드로 복원했어요. 다시 도전해 보세요.';runBug()};
+  const hint=make('details',undefined,'hint');hint.append(make('summary','버그 힌트'),make('p',bug.hint));row.append(bRun,bChk,bRe);w.append(head,make('p',bug.desc,'small'),keys,ta,row,action,fb,diagnosis,st,resultLabel,fr,hint);box.append(w);runBug();
+}
 function colors(){const box=$('colorTools');box.replaceChildren();const cs=L[index].colors;if(!cs)return;const prop=L[index].colorProp||'color',row=make('div',undefined,'swatches');cs.forEach(c=>{const b=make('button',c);b.style.background=prop==='color'?'#f4f6fb':c;if(prop==='color')b.style.color=c;b.onclick=()=>{const rx=prop==='color'?/(<h1[^>]*color\s*:\s*)[#a-zA-Z0-9]+/:/(body\s*\{[^}]*?background\s*:\s*)[#a-zA-Z0-9]+/;if(!rx.test($('code').value)){toast('먼저 예제를 불러오세요');return}setCode($('code').value.replace(rx,'$1'+c))};row.append(b)});box.append(row)}
 function snips(){const box=$('snips');box.replaceChildren();(L[index].snips||[]).forEach(t=>{const b=make('button',t.replace('|',''));b.type='button';onTap(b,()=>{lastFocus=$('code');insert(t)});box.append(b)})}
 function render(){const l=L[index],g=groups.find(x=>x[0]===l.group);setAccent(l.group);$('label').textContent='STEP '+String(index+1).padStart(2,'0')+' · '+g[1];const start=L.slice(0,index).reduce((a,b)=>a+b.minutes,0);$('time').textContent=start+'~'+(start+l.minutes)+'분 · '+l.minutes+'분';$('role').replaceChildren(make('span',g[2],'ic'),(()=>{const d=make('div');d.append(make('b','지금 나는 '+g[4]+'!'),make('span',g[5]));return d})());['title','learn','task','mission','hint'].forEach(k=>$(k).textContent=l[k]);$('analogyBox').hidden=!l.analogy;$('analogy').textContent=l.analogy||'';const an=$('anatomy');an.replaceChildren();(l.anatomy||[]).forEach(([code,lab,c])=>{const d=make('div',undefined,c);d.append(make('code',code),make('small',lab));an.append(d)});$('anatomyBox').hidden=!l.anatomy;$('teacherNote').replaceChildren(make('div','강사 팁: '+l.teacher),make('div','개념 체크 정답: '+l.quiz.o[l.quiz.a]+(l.bug?' · 버그 정답: '+l.bug.answer:'')));$('lessonSelect').value=String(index);$('workspace').hidden=index===0;lastFocus=null;$('code').value=currentCode();hist.length=0;$('example').textContent=index>=13?'완성 예제':'예제 불러오기';$('previousCode').disabled=index<2||index>=15;$('projectGo').hidden=index>=13;document.querySelectorAll('#route button').forEach((b,i)=>b.classList.toggle('active',groups[i][0]===l.group));$('missionFb').textContent='';$('missionFb').className='fb';if(state.mission[index]){$('missionFb').className='fb good';$('missionFb').textContent='✅ 미션 성공! (+20 XP 획득)'}$('missionTop').replaceChildren(make('b','🎯 미션'),document.createTextNode(l.mission));$('preview').classList.toggle('appview',index>=13);$('jumpBtn').hidden=!FOCUS[index];renderSpecial();renderQuiz();renderBug();colors();snips();updateProgress();if(index!==0)run();else $('preview').srcdoc='';persist();setTimeout(()=>jumpTo(FOCUS[index]),0)}
-function go(i){if(i<0||i>16||i===index)return;clearTimeout(liveTimer);saveDraft();index=i;state.step=i;render();window.scrollTo(0,0)}
+function go(i){if(i<0||i>16||i===index)return;clearTimeout(liveTimer);saveDraft();index=i;state.step=i;render();window.scrollTo(0,0);setHeaderCompact(false);scrollAnchor=0}
 
 /* ===== 이벤트 ===== */
 const KEYS=['<','>','/','=','"',"'",'{','}',':',';','(',')','[',']',',','.','#','!','⇥'];
@@ -655,7 +796,7 @@ function onTap(b,fn){let sx=0,sy=0,moved=false;b.addEventListener('touchstart',e
 KEYS.forEach(k=>{const b=make('button',k);b.type='button';b.setAttribute('aria-label',k==='⇥'?'들여쓰기':k+' 입력');onTap(b,()=>insert(k==='⇥'?'  ':k));$('keys').append(b)});
 $('code').addEventListener('focus',()=>{lastFocus=$('code')});
 $('code').addEventListener('input',()=>{saveDraft();syncQuick();clearTimeout(liveTimer);if(state.live){liveTimer=setTimeout(run,/<script/i.test($('code').value)?1500:700)}});
-$('run').onclick=()=>{clearTimeout(liveTimer);saveDraft();run()};
+$('run').onclick=()=>{clearTimeout(liveTimer);saveDraft();run();if(window.innerWidth<800){setHeaderCompact(true);document.querySelector('.result').scrollIntoView({block:'start',behavior:'instant'});scrollAnchor=Math.max(0,window.scrollY)}};
 const liveUI=()=>{$('liveToggle').textContent='자동 실행 '+(state.live?'ON':'OFF');$('liveToggle').classList.toggle('on',state.live)};
 $('liveToggle').onclick=()=>{clearTimeout(liveTimer);state.live=!state.live;liveUI();persist();if(state.live)run();toast(state.live?'쓰는 즉시 결과가 바뀌어요':'▶ 실행하기를 눌러야 결과가 바뀌어요')};
 const xrayUI=()=>{$('xray').classList.toggle('on',state.xray);$('xray').textContent=state.xray?'🔍 구조 보기 ON':'🔍 구조 보기'};
@@ -668,15 +809,41 @@ $('copy').onclick=async()=>{const t=$('code');t.focus();t.select();try{t.setSele
 $('expand').onclick=()=>{const tall=$('preview').classList.toggle('tall');const fallback=$('preview').nextElementSibling;if(fallback?.classList.contains('basic-preview'))fallback.classList.toggle('tall',tall);$('expand').textContent=tall?'축소':'확대'};
 $('save').onclick=()=>{let c=$('code').value;if(!/<html[\s>]/i.test(c))c='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+c+'</body></html>';const url=URL.createObjectURL(new Blob([c],{type:'text/html;charset=utf-8'})),a=make('a');a.href=url;a.download='my-webapp.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('다운로드를 요청했어요')};
 $('projectGo').onclick=()=>go(13);$('jumpBtn').onclick=()=>{if(!jumpTo(FOCUS[index],true))toast('고칠 곳을 찾지 못했어요. 예제를 불러와 보세요.')};
-$('checkMission').onclick=()=>{if(index!==0)saveDraft();const code=$('code').value;let r;try{r=L[index].check(code,P(code))}catch(e){r=no('확인 중 문제가 생겼어요. 코드를 다시 실행해 보세요.')}const fb=$('missionFb');if(r.ok){const before=snapshot(),first=!state.mission[index];state.mission[index]=true;if(!state.done.includes(index))state.done.push(index);persist();fb.className='fb good';fb.textContent='✅ '+r.msg+(first?' (+20 XP)':'');updateProgress();if(first){confetti();afterGain(before)}if(index===16&&!$('certBox').firstChild)$('certBox').append(cert())}else{fb.className='fb bad';fb.textContent='🔧 '+r.msg}};
+$('checkMission').onclick=()=>{if(index!==0)saveDraft();const code=$('code').value;let r;try{r=L[index].check(code,P(code))}catch(e){r=no('확인 중 문제가 생겼어요. 코드를 다시 실행해 보세요.')}const fb=$('missionFb');if(r.ok){const before=snapshot(),first=!state.mission[index];state.mission[index]=true;if(!state.done.includes(index))state.done.push(index);persist();fb.className='fb good';fb.textContent='✅ '+r.msg+(first?' (+20 XP)':'');updateProgress();if(first){const all=L.every((_,i)=>!!state.mission[i]);playMissionSound(all);confetti();afterGain(before);if(all)toast('🎉 17개 미션 모두 성공!')}if(index===16&&!$('certBox').firstChild)$('certBox').append(cert())}else{fb.className='fb bad';fb.textContent='🔧 '+r.msg}};
 $('selfDone').onclick=()=>{state.done=state.done.includes(index)?state.done.filter(x=>x!==index):[...state.done,index];persist();updateProgress();if(index===16){$('certBox').replaceChildren();if(state.mission[16]||state.done.length>=17)$('certBox').append(cert())}};
 $('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);$('lessonSelect').onchange=e=>go(Number(e.target.value));
+$('soundToggle').onclick=()=>{state.sound=state.sound===false;soundUI();persist()};
+$('soundPreview').onclick=()=>playMissionSound(true);
 $('teacherToggle').onclick=()=>{state.teacher=!state.teacher;document.body.classList.toggle('teacher-mode',state.teacher);$('teacherToggle').textContent=state.teacher?'학생용 보기':'강사용 보기';persist()};
 $('resetAll').onclick=()=>ask('모든 단계, 작성한 코드, XP, 배지, 체크리스트를 지울까요?',()=>{state=fresh();persist();location.reload()});
+
+
+/* V14 header: progress remains sticky; controls scroll normally so they cannot cover the preview. */
+const courseHeader=$('courseHeader'),headerDetails=$('headerDetails'),progressDock=$('progressDock');
+let headerCompact=false,scrollAnchor=Math.max(0,window.scrollY),scrollTick=false;
+function measureHeader(){
+  const detail=Math.ceil(headerDetails.getBoundingClientRect().height),dock=Math.ceil(progressDock.getBoundingClientRect().height);
+  courseHeader.style.setProperty('--details-height',detail+'px');
+  document.documentElement.style.setProperty('--header-visible',(dock+8)+'px');
+}
+function setHeaderCompact(compact){
+  headerCompact=compact;courseHeader.classList.toggle('compact',compact);
+  $('headerMenu').setAttribute('aria-expanded',String(!compact));$('headerMenu').textContent=compact?'상단 메뉴 ↓':'상단 메뉴 ↑';
+  measureHeader();
+}
+function trackHeader(){
+  scrollTick=false;const y=Math.max(0,window.scrollY),detail=headerDetails.getBoundingClientRect().height;
+  setHeaderCompact(y>=detail-2);scrollAnchor=y;
+}
+window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(trackHeader)}},{passive:true});
+window.addEventListener('resize',()=>{measureHeader();trackHeader()});
+if(typeof ResizeObserver==='function'){const headerObserver=new ResizeObserver(measureHeader);headerObserver.observe(headerDetails);headerObserver.observe(progressDock)}
+$('headerMenu').onclick=()=>{const detail=headerDetails.getBoundingClientRect().height;const top=Math.max(0,window.scrollY)>=detail-2?0:Math.ceil(detail);$('headerMenu').blur();requestAnimationFrame(()=>{window.scrollTo({top,behavior:'instant'});trackHeader()})};
+measureHeader();
 
 /* ===== 시작 ===== */
 let elapsed=0;L.forEach((l,i)=>{const opt=make('option',String(i+1).padStart(2,'0')+' · '+l.title+' ('+l.minutes+'분)');opt.value=i;$('lessonSelect').append(opt);const tr=make('tr');[elapsed+'~'+(elapsed+l.minutes)+'분',String(i+1),l.title].forEach(v=>tr.append(make('td',v)));$('schedule').append(tr);elapsed+=l.minutes});
 const ans=make('table',undefined,'table');L.forEach((l,i)=>{const tr=make('tr');tr.append(make('td',String(i+1)),make('td',l.quiz.o[l.quiz.a]+(l.bug?' / 🐞 '+l.bug.answer:'')));ans.append(tr)});$('answers').append(ans);
 groups.forEach(g=>{const b=make('button',g[2]+' '+g[1]);b.onclick=()=>go(g[3]);$('route').append(b)});
-checks($('prep'),PREP,'prep');document.body.classList.toggle('teacher-mode',state.teacher);$('teacherToggle').textContent=state.teacher?'학생용 보기':'강사용 보기';liveUI();xrayUI();render();
+checks($('prep'),PREP,'prep');document.body.classList.toggle('teacher-mode',state.teacher);$('teacherToggle').textContent=state.teacher?'학생용 보기':'강사용 보기';soundUI();liveUI();xrayUI();render();
 </script></body></html>
